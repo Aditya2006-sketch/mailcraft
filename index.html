@@ -1,0 +1,1759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MailCraft AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0a0f;--surface:#111118;--surface2:#17171f;--surface3:#1e1e28;--surface4:#252532;
+  --border:rgba(255,255,255,0.06);--border2:rgba(255,255,255,0.11);--border3:rgba(255,255,255,0.18);
+  --accent:#6f5de8;--accent2:#9b8ef5;--accent3:#c4b8ff;
+  --accent-glow:rgba(111,93,232,0.25);--accent-soft:rgba(111,93,232,0.12);
+  --green:#22d3a5;--green-soft:rgba(34,211,165,0.1);
+  --amber:#f5a623;--amber-soft:rgba(245,166,35,0.1);
+  --red:#f06080;--red-soft:rgba(240,96,128,0.1);
+  --blue:#4fa3f7;--blue-soft:rgba(79,163,247,0.1);
+  --teal:#2dd4bf;--teal-soft:rgba(45,212,191,0.1);
+  --text1:#eeeef5;--text2:#8888a8;--text3:#44445a;
+  --radius:16px;--radius-sm:10px;--radius-xs:7px;
+  --font-d:'Syne',sans-serif;--font:'DM Sans',sans-serif;
+}
+.light{
+  --bg:#f0f0f7;--surface:#fff;--surface2:#f5f5fc;--surface3:#ebebf5;--surface4:#e3e3ef;
+  --border:rgba(0,0,0,0.07);--border2:rgba(0,0,0,0.12);--border3:rgba(0,0,0,0.2);
+  --text1:#0e0e1a;--text2:#55557a;--text3:#aaaacc;
+}
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--surface4);border-radius:4px}
+body{font-family:var(--font);background:var(--bg);color:var(--text1);height:100vh;display:flex;overflow:hidden;font-size:14px;transition:background .3s,color .3s}
+.app-shell{opacity:0;transition:opacity .35s}
+
+/* SIDEBAR */
+.sidebar{width:228px;min-width:228px;background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden}
+.sb-header{padding:18px 14px 14px;border-bottom:1px solid var(--border)}
+.logo{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.logo-mark{width:34px;height:34px;background:linear-gradient(135deg,#6f5de8,#9b8ef5);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;box-shadow:0 4px 18px rgba(111,93,232,0.4);flex-shrink:0}
+.logo-text{font-family:var(--font-d);font-size:17px;font-weight:700;letter-spacing:-.4px}
+.logo-text em{font-style:normal;color:var(--accent2)}
+.new-btn{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;padding:10px 14px;background:linear-gradient(135deg,var(--accent),#8b7cf0);border:none;border-radius:var(--radius-sm);color:#fff;font-family:var(--font);font-size:13px;font-weight:600;cursor:pointer;transition:opacity .2s,transform .15s,box-shadow .2s;box-shadow:0 4px 20px var(--accent-glow)}
+.new-btn:hover{opacity:.9;transform:translateY(-1px)}
+.new-btn:active{transform:translateY(0)}
+.sb-nav{padding:10px;flex:1;overflow-y:auto}
+.nav-lbl{font-size:9.5px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:var(--text3);padding:12px 8px 5px;font-family:var(--font-d)}
+.nav-item{display:flex;align-items:center;gap:9px;padding:8px 11px;border-radius:var(--radius-xs);font-size:13.5px;color:var(--text2);cursor:pointer;transition:all .15s;margin-bottom:1px;user-select:none;position:relative}
+.nav-item:hover{background:var(--surface2);color:var(--text1)}
+.nav-item.active{background:var(--accent-soft);color:var(--accent3)}
+.nav-item.active::before{content:'';position:absolute;left:0;top:50%;transform:translateY(-50%);width:3px;height:60%;background:var(--accent2);border-radius:0 3px 3px 0}
+.nav-item i{width:15px;font-size:12.5px;flex-shrink:0;text-align:center}
+.nav-item.active i{color:var(--accent2)}
+.nav-badge{margin-left:auto;background:var(--accent);color:#fff;font-size:10px;font-weight:700;padding:2px 7px;border-radius:20px;min-width:20px;text-align:center}
+.sb-foot{padding:12px 10px;border-top:1px solid var(--border)}
+.user-row{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:var(--radius-xs);cursor:pointer;transition:background .15s}
+.user-row:hover{background:var(--surface2)}
+.user-av{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;flex-shrink:0;font-family:var(--font-d)}
+.user-name{font-size:12.5px;font-weight:600;line-height:1.3}
+.user-email{font-size:11px;color:var(--text3)}
+
+/* MAIN */
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0}
+.topbar{height:62px;min-height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;background:var(--surface);border-bottom:1px solid var(--border);flex-shrink:0;position:relative;z-index:5}
+.tb-left h1{font-family:var(--font-d);font-size:17px;font-weight:700}
+.tb-left p{font-size:11.5px;color:var(--text3);margin-top:2px}
+.tb-right{display:flex;align-items:center;gap:8px}
+.credits-pill{display:flex;align-items:center;gap:6px;background:var(--surface2);border:1px solid var(--border2);padding:6px 13px;border-radius:30px;font-size:12.5px;font-weight:600;color:var(--amber);cursor:pointer;transition:border-color .15s;white-space:nowrap}
+.credits-pill:hover{border-color:var(--amber)}
+.icon-btn{width:35px;height:35px;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-xs);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text2);transition:all .15s;font-size:13px;position:relative;flex-shrink:0}
+.icon-btn:hover{background:var(--surface3);color:var(--text1)}
+.n-dot-badge{position:absolute;top:7px;right:7px;width:6px;height:6px;border-radius:50%;background:var(--red);border:1.5px solid var(--surface)}
+
+/* PAGES */
+.page{display:none;flex:1;overflow:hidden;flex-direction:column;min-height:0}
+.page.active{display:flex}
+.page-scroll{flex:1;overflow-y:auto;padding:22px 24px}
+
+/* GENERATE */
+.gen-grid{flex:1;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;min-height:0}
+.gen-left,.gen-right{overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:14px}
+.gen-left{border-right:1px solid var(--border)}
+.pane-title{font-family:var(--font-d);font-size:15px;font-weight:700}
+.pane-sub{font-size:11.5px;color:var(--text3);margin-top:2px}
+
+/* FORMS */
+.form-group{display:flex;flex-direction:column;gap:6px}
+.form-label{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:var(--text2);font-family:var(--font-d)}
+.form-label i{font-size:10px;color:var(--accent2)}
+.opt-tag{font-size:9px;color:var(--text3);text-transform:none;font-weight:400;font-family:var(--font);letter-spacing:0}
+.form-input,.form-select,.form-textarea{background:var(--surface2);border:1px solid var(--border2);border-radius:var(--radius-xs);padding:10px 13px;color:var(--text1);font-family:var(--font);font-size:13.5px;outline:none;transition:border-color .2s,box-shadow .2s,background .2s;width:100%}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft);background:var(--surface3)}
+.form-input::placeholder,.form-textarea::placeholder{color:var(--text3)}
+.form-select{appearance:none;cursor:pointer}
+.sel-wrap{position:relative}
+.sel-arrow{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--text3);font-size:10px;pointer-events:none}
+.form-textarea{resize:none;line-height:1.65}
+.char-count{display:flex;justify-content:flex-end;font-size:11px;color:var(--text3);margin-top:-3px}
+.gen-btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;padding:13px;background:linear-gradient(135deg,var(--accent),#8b7cf0);border:none;border-radius:var(--radius-sm);color:#fff;font-family:var(--font-d);font-size:14px;font-weight:700;cursor:pointer;transition:opacity .2s,transform .15s,box-shadow .2s;box-shadow:0 4px 24px var(--accent-glow)}
+.gen-btn:hover{opacity:.9;transform:translateY(-1px);box-shadow:0 8px 32px var(--accent-glow)}
+.gen-btn:active{transform:translateY(0)}
+.gen-btn:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
+
+/* OUTPUT */
+.out-header{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.out-left{display:flex;align-items:center;gap:9px}
+.status-badge{display:flex;align-items:center;gap:4px;font-size:10.5px;font-weight:600;padding:3px 9px;border-radius:20px;font-family:var(--font-d);letter-spacing:.2px}
+.status-badge.waiting{background:var(--surface3);color:var(--text3)}
+.status-badge.generating{background:var(--amber-soft);color:var(--amber)}
+.status-badge.done{background:var(--green-soft);color:var(--green)}
+.out-btns{display:flex;gap:6px}
+.out-btn{width:30px;height:30px;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-xs);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text2);font-size:11.5px;transition:all .15s}
+.out-btn:hover{background:var(--surface3);color:var(--text1)}
+.out-btn.starred{color:var(--amber);border-color:rgba(245,166,35,.4)}
+.subj-row{background:var(--surface2);border:1px solid var(--border2);border-radius:var(--radius-xs);padding:10px 13px;display:flex;align-items:center;gap:9px}
+.subj-label{font-size:10.5px;font-weight:700;color:var(--text3);flex-shrink:0;font-family:var(--font-d);letter-spacing:.5px;text-transform:uppercase}
+.subj-val{font-size:13.5px;flex:1;color:var(--text1);font-weight:500}
+.copy-subj{background:none;border:none;cursor:pointer;color:var(--text3);font-size:12px;padding:2px 4px;transition:color .15s;border-radius:4px}
+.copy-subj:hover{color:var(--text1);background:var(--surface3)}
+.email-out{background:var(--surface2);border:1px solid var(--border2);border-radius:var(--radius-sm);padding:18px;flex:1;min-height:220px;font-size:13.5px;line-height:1.8;color:var(--text2);white-space:pre-wrap;word-break:break-word;position:relative;overflow:auto;transition:background .3s,color .2s}
+.email-out.has-content{color:var(--text1)}
+.ph-state{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;min-height:180px;gap:12px;color:var(--text3)}
+.ph-icon{width:56px;height:56px;background:var(--surface3);border:1px solid var(--border2);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--accent2);opacity:.5}
+.ph-text{font-size:12.5px;text-align:center;line-height:1.6;color:var(--text3)}
+.btn-row{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.btn{display:flex;align-items:center;justify-content:center;gap:6px;padding:9px 6px;border-radius:var(--radius-xs);font-family:var(--font);font-size:12.5px;font-weight:600;cursor:pointer;transition:all .15s;border:none;white-space:nowrap}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 2px 12px var(--accent-glow)}
+.btn-primary:hover{background:#5e4dd4}
+.btn-secondary{background:var(--surface2);border:1px solid var(--border2);color:var(--text2)}
+.btn-secondary:hover{background:var(--surface3);color:var(--text1)}
+
+/* TEMPLATE STRIP */
+.tpl-strip{border-top:1px solid var(--border);padding:14px 20px;background:var(--surface);flex-shrink:0}
+.tpl-strip-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.tpl-strip-title{font-family:var(--font-d);font-size:13px;font-weight:700}
+.view-all-btn{font-size:12px;color:var(--accent2);cursor:pointer;background:none;border:none;font-family:var(--font);transition:opacity .15s}
+.view-all-btn:hover{opacity:.7;text-decoration:underline}
+.tpl-row{display:flex;gap:8px;overflow-x:auto;padding-bottom:3px}
+.tpl-chip{display:flex;align-items:center;gap:8px;padding:8px 13px;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-xs);cursor:pointer;transition:all .15s;white-space:nowrap;flex-shrink:0}
+.tpl-chip:hover{background:var(--accent-soft);border-color:var(--accent);color:var(--accent3)}
+.tpl-chip-icon{width:24px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0}
+.tpl-chip-name{font-size:12.5px;font-weight:600}
+
+/* DASHBOARD */
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;transition:border-color .2s}
+.stat-card:hover{border-color:var(--border2)}
+.stat-icon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:15px;margin-bottom:12px}
+.stat-val{font-family:var(--font-d);font-size:26px;font-weight:800;line-height:1;margin-bottom:4px}
+.stat-lbl{font-size:11.5px;color:var(--text3)}
+.stat-change{font-size:11px;margin-top:5px;display:flex;align-items:center;gap:3px}
+.stat-change.up{color:var(--green)}
+.dash-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:22px}
+.dash-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px}
+.dash-card-title{font-family:var(--font-d);font-size:13px;font-weight:700;margin-bottom:12px}
+.act-item{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)}
+.act-item:last-child{border-bottom:none}
+.act-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;margin-top:5px}
+.act-text{font-size:12.5px;color:var(--text2);flex:1;line-height:1.5}
+.act-time{font-size:11px;color:var(--text3);flex-shrink:0}
+.bar-row{display:flex;align-items:center;gap:9px;margin-bottom:8px}
+.bar-row:last-child{margin-bottom:0}
+.bar-lbl{font-size:12px;color:var(--text2);width:90px;flex-shrink:0}
+.bar-track{flex:1;height:6px;background:var(--surface3);border-radius:4px;overflow:hidden}
+.bar-fill{height:100%;border-radius:4px;transition:width .6s cubic-bezier(.34,1.56,.64,1)}
+.bar-pct{font-size:11px;color:var(--text3);width:28px;text-align:right;flex-shrink:0}
+.dash-item{display:flex;align-items:center;gap:12px;padding:11px 14px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);margin-bottom:8px;cursor:pointer;transition:all .15s}
+.dash-item:hover{border-color:var(--accent-soft)}
+.dash-item-icon{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+.dash-item-info{flex:1;min-width:0}
+.dash-item-subj{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dash-item-meta{font-size:11.5px;color:var(--text3);margin-top:2px}
+
+/* TEMPLATES PAGE */
+.tpl-page-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.tpl-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;cursor:pointer;transition:all .2s;display:flex;flex-direction:column}
+.tpl-card:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 8px 32px var(--accent-glow)}
+.tpl-card-icon{width:44px;height:44px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:14px}
+.tpl-card-name{font-family:var(--font-d);font-size:14px;font-weight:700;margin-bottom:5px}
+.tpl-card-desc{font-size:12px;color:var(--text3);line-height:1.5;flex:1}
+.tpl-card-foot{margin-top:14px;display:flex;align-items:center;justify-content:space-between}
+.tpl-tag{font-size:11px;background:var(--surface2);border:1px solid var(--border);padding:2px 9px;border-radius:20px;color:var(--text2)}
+.tpl-use-btn{font-size:12px;color:var(--accent2);background:none;border:none;cursor:pointer;font-family:var(--font);font-weight:600}
+.tpl-use-btn:hover{opacity:.7}
+
+/* HISTORY */
+.hist-toolbar{display:flex;align-items:center;gap:10px;padding:14px 20px;border-bottom:1px solid var(--border);flex-shrink:0;background:var(--surface)}
+.search-box{display:flex;align-items:center;gap:8px;background:var(--surface2);border:1px solid var(--border2);border-radius:var(--radius-xs);padding:8px 13px;flex:1;max-width:320px}
+.search-box i{font-size:12px;color:var(--text3)}
+.search-box input{background:none;border:none;outline:none;color:var(--text1);font-family:var(--font);font-size:13.5px;width:100%}
+.search-box input::placeholder{color:var(--text3)}
+.filter-sel{background:var(--surface2);border:1px solid var(--border2);border-radius:var(--radius-xs);padding:8px 13px;color:var(--text1);font-family:var(--font);font-size:13px;outline:none;cursor:pointer}
+.clear-btn{padding:8px 14px;background:var(--red-soft);border:1px solid rgba(240,96,128,.3);border-radius:var(--radius-xs);color:var(--red);font-family:var(--font);font-size:12.5px;font-weight:600;cursor:pointer;transition:all .15s;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.clear-btn:hover{background:var(--red);color:#fff;border-color:var(--red)}
+.hist-list{flex:1;overflow-y:auto;padding:14px 20px;display:flex;flex-direction:column;gap:8px}
+.hist-item{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:13px 15px;display:flex;align-items:flex-start;gap:12px;cursor:pointer;transition:all .15s}
+.hist-item:hover{border-color:var(--border2);background:var(--surface2)}
+.hist-icon{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+.hist-body{flex:1;min-width:0}
+.hist-subj{font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hist-meta{font-size:11.5px;color:var(--text3);margin-top:3px}
+.hist-preview{font-size:12px;color:var(--text2);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hist-actions{display:flex;gap:5px;flex-shrink:0;align-items:center}
+.h-btn{width:28px;height:28px;background:var(--surface2);border:1px solid var(--border);border-radius:6px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text2);font-size:11.5px;transition:all .15s}
+.h-btn:hover{background:var(--surface3);color:var(--text1)}
+.h-btn.danger:hover{background:var(--red-soft);color:var(--red);border-color:rgba(240,96,128,.4)}
+
+/* CONTACTS */
+.contacts-toolbar{display:flex;align-items:center;gap:10px;padding:14px 20px;border-bottom:1px solid var(--border);flex-shrink:0;background:var(--surface)}
+.add-c-btn{display:flex;align-items:center;gap:6px;padding:8px 15px;background:var(--accent);border:none;border-radius:var(--radius-xs);color:#fff;font-family:var(--font);font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;white-space:nowrap;box-shadow:0 2px 12px var(--accent-glow)}
+.add-c-btn:hover{background:#5e4dd4}
+.contacts-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:16px 20px;overflow-y:auto;align-content:start}
+.contact-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;transition:all .15s}
+.contact-card:hover{border-color:var(--accent-soft);transform:translateY(-1px)}
+.c-av{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;color:#fff;font-family:var(--font-d)}
+.c-name{font-size:13.5px;font-weight:600;font-family:var(--font-d)}
+.c-email{font-size:11.5px;color:var(--text3)}
+.c-btns{display:flex;gap:6px;margin-top:4px}
+.c-btn{padding:5px 11px;border-radius:6px;font-size:11.5px;font-family:var(--font);cursor:pointer;transition:all .15s;border:1px solid var(--border);background:var(--surface2);color:var(--text2)}
+.c-btn:hover{background:var(--surface3);color:var(--text1)}
+.c-btn.accent{background:var(--accent-soft);border-color:rgba(111,93,232,.4);color:var(--accent2)}
+.c-btn.danger:hover{background:var(--red-soft);border-color:rgba(240,96,128,.4);color:var(--red)}
+
+/* SETTINGS */
+.settings-wrap{display:grid;grid-template-columns:190px 1fr;flex:1;overflow:hidden}
+.st-nav{border-right:1px solid var(--border);padding:14px 10px;display:flex;flex-direction:column;gap:2px;overflow-y:auto}
+.stnav-item{display:flex;align-items:center;gap:8px;padding:8px 11px;border-radius:var(--radius-xs);font-size:13px;color:var(--text2);cursor:pointer;transition:all .15s}
+.stnav-item:hover{background:var(--surface2);color:var(--text1)}
+.stnav-item.active{background:var(--accent-soft);color:var(--accent2)}
+.stnav-item i{width:14px;text-align:center;font-size:12px}
+.st-content{overflow-y:auto;padding:22px}
+.st-section{margin-bottom:28px}
+.st-section-title{font-family:var(--font-d);font-size:13px;font-weight:700;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+.st-row{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--border)}
+.st-row:last-child{border-bottom:none}
+.st-lbl{font-size:13.5px;font-weight:500}
+.st-sub{font-size:11.5px;color:var(--text3);margin-top:2px}
+.st-input{background:var(--surface2);border:1px solid var(--border2);border-radius:var(--radius-xs);padding:8px 12px;color:var(--text1);font-family:var(--font);font-size:13px;outline:none;transition:border-color .2s;min-width:200px}
+.st-input:focus{border-color:var(--accent)}
+.toggle{position:relative;width:42px;height:23px;cursor:pointer;flex-shrink:0}
+.toggle input{opacity:0;width:0;height:0;position:absolute}
+.toggle-track{position:absolute;inset:0;background:var(--surface4);border-radius:23px;transition:background .2s}
+.toggle input:checked+.toggle-track{background:var(--accent)}
+.toggle-thumb{position:absolute;top:3px;left:3px;width:17px;height:17px;background:#fff;border-radius:50%;transition:transform .2s;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.toggle input:checked~.toggle-thumb{transform:translateX(19px)}
+.save-btn{padding:9px 20px;background:var(--accent);border:none;border-radius:var(--radius-xs);color:#fff;font-family:var(--font);font-size:13px;font-weight:600;cursor:pointer;transition:all .2s}
+.save-btn:hover{background:#5e4dd4}
+.danger-zone-btn{padding:9px 20px;background:var(--red-soft);border:1px solid rgba(240,96,128,.35);border-radius:var(--radius-xs);color:var(--red);font-family:var(--font);font-size:13px;font-weight:600;cursor:pointer;transition:all .2s}
+.danger-zone-btn:hover{background:var(--red);color:#fff}
+.av-lg{width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent2));font-family:var(--font-d)}
+.change-av-btn{padding:7px 14px;background:var(--surface2);border:1px solid var(--border2);border-radius:var(--radius-xs);color:var(--text2);font-family:var(--font);font-size:12.5px;cursor:pointer;transition:all .15s}
+.change-av-btn:hover{background:var(--surface3);color:var(--text1)}
+
+/* UPGRADE */
+.upgrade-hero{text-align:center;padding:30px 24px 24px}
+.upgrade-hero h2{font-family:var(--font-d);font-size:28px;font-weight:800;margin-bottom:8px}
+.upgrade-hero p{font-size:14px;color:var(--text3)}
+.plans-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:820px;margin:0 auto 28px}
+.plan-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:12px;transition:all .2s;position:relative}
+.plan-card.featured{border:2px solid var(--accent);box-shadow:0 0 40px var(--accent-glow)}
+.plan-feat-badge{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;font-size:10.5px;font-weight:700;padding:3px 14px;border-radius:20px;white-space:nowrap;font-family:var(--font-d)}
+.plan-name{font-family:var(--font-d);font-size:16px;font-weight:700}
+.plan-price{font-family:var(--font-d);font-size:30px;font-weight:800;line-height:1}
+.plan-price span{font-size:13px;font-weight:400;color:var(--text3);font-family:var(--font)}
+.plan-features{display:flex;flex-direction:column;gap:7px;font-size:13px;color:var(--text2)}
+.plan-feat{display:flex;align-items:center;gap:8px}
+.plan-feat i{color:var(--green);font-size:11px;flex-shrink:0}
+.plan-btn{padding:11px;border-radius:var(--radius-xs);font-family:var(--font-d);font-size:13.5px;font-weight:700;cursor:pointer;border:none;transition:all .2s;margin-top:auto}
+.plan-btn.outline{background:var(--surface2);border:1px solid var(--border2);color:var(--text2)}
+.plan-btn.outline:hover{background:var(--surface3);color:var(--text1)}
+.plan-btn.accent-btn{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 4px 18px var(--accent-glow)}
+.plan-btn.accent-btn:hover{opacity:.9}
+
+/* EMPTY STATE */
+.empty-state{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;gap:12px;color:var(--text3);padding:40px;min-height:200px}
+.empty-icon{font-size:42px;opacity:.25}
+.empty-title{font-family:var(--font-d);font-size:14px;font-weight:700;color:var(--text2)}
+.empty-sub{font-size:12.5px;text-align:center;line-height:1.6;max-width:260px}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.7);display:flex;align-items:center;justify-content:center;z-index:1000;opacity:0;pointer-events:none;transition:opacity .2s;backdrop-filter:blur(4px)}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal{background:var(--surface);border:1px solid var(--border2);border-radius:var(--radius);padding:24px;width:460px;max-width:90vw;transform:scale(.95) translateY(8px);transition:transform .2s;max-height:80vh;overflow-y:auto}
+.modal-overlay.open .modal{transform:scale(1) translateY(0)}
+.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.modal-title{font-family:var(--font-d);font-size:16px;font-weight:700}
+.modal-close{width:28px;height:28px;background:var(--surface2);border:none;border-radius:6px;cursor:pointer;color:var(--text2);font-size:14px;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.modal-close:hover{background:var(--surface3);color:var(--text1)}
+.modal-body{display:flex;flex-direction:column;gap:14px}
+.modal-foot{display:flex;justify-content:flex-end;gap:9px;margin-top:20px}
+.m-cancel{padding:8px 16px;background:var(--surface2);border:1px solid var(--border2);border-radius:var(--radius-xs);color:var(--text2);font-family:var(--font);font-size:13px;cursor:pointer;transition:all .15s}
+.m-cancel:hover{background:var(--surface3);color:var(--text1)}
+.m-ok{padding:8px 18px;background:var(--accent);border:none;border-radius:var(--radius-xs);color:#fff;font-family:var(--font);font-size:13px;font-weight:600;cursor:pointer;transition:all .2s}
+.m-ok:hover{background:#5e4dd4}
+
+/* NOTIF DROPDOWN */
+.notif-drop{position:absolute;top:44px;right:0;width:300px;background:var(--surface);border:1px solid var(--border2);border-radius:var(--radius);box-shadow:0 12px 40px rgba(0,0,0,.5);z-index:500;opacity:0;pointer-events:none;transform:translateY(-6px);transition:all .2s}
+.notif-drop.open{opacity:1;pointer-events:all;transform:translateY(0)}
+.notif-drop-head{padding:12px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;font-family:var(--font-d);font-size:13px;font-weight:600}
+.mark-all{font-size:11.5px;color:var(--accent2);cursor:pointer;font-family:var(--font);font-weight:400}
+.mark-all:hover{text-decoration:underline}
+.n-item{padding:10px 14px;display:flex;gap:9px;border-bottom:1px solid var(--border);cursor:pointer;transition:background .15s}
+.n-item:hover{background:var(--surface2)}
+.n-item:last-child{border-bottom:none}
+.n-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex-shrink:0;margin-top:5px}
+.n-dot.read{background:transparent;border:1px solid var(--text3)}
+.n-text{font-size:12.5px;color:var(--text2);line-height:1.4}
+.n-time{font-size:10.5px;color:var(--text3);margin-top:2px}
+
+/* TOAST */
+.toast{position:fixed;bottom:22px;right:22px;background:var(--surface2);border:1px solid var(--border2);border-radius:11px;padding:11px 16px;display:flex;align-items:center;gap:9px;font-size:13px;font-weight:500;box-shadow:0 8px 32px rgba(0,0,0,.4);transform:translateY(70px);opacity:0;transition:all .3s cubic-bezier(.34,1.56,.64,1);z-index:2000}
+.toast.show{transform:translateY(0);opacity:1}
+.toast.success i{color:var(--green)}
+.toast.error i{color:var(--red)}
+.toast.info i{color:var(--blue)}
+
+/* SPINNER / CURSOR */
+.spin{display:inline-block;width:15px;height:15px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.typing-cursor{display:inline-block;width:2px;height:14px;background:var(--accent2);margin-left:2px;vertical-align:middle;animation:blink .8s step-end infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* COLOR HELPERS */
+.ic-green{background:rgba(34,211,165,.12);color:var(--green)}
+.ic-blue{background:var(--blue-soft);color:var(--blue)}
+.ic-amber{background:var(--amber-soft);color:var(--amber)}
+.ic-purple{background:var(--accent-soft);color:var(--accent2)}
+.ic-red{background:var(--red-soft);color:var(--red)}
+.ic-teal{background:var(--teal-soft);color:var(--teal)}
+
+/* PAGE HEADER */
+.page-header{padding:18px 20px 0;flex-shrink:0}
+.page-header h2{font-family:var(--font-d);font-size:18px;font-weight:800}
+.page-header p{font-size:12px;color:var(--text3);margin-top:3px}
+
+/* ── AUTH OVERLAY ──────────────────────────────────────────────────────────── */
+#authOverlay{
+  position:fixed;inset:0;z-index:9000;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--bg);
+  transition:opacity .4s ease;
+}
+#authOverlay.hidden{opacity:0;pointer-events:none}
+
+.auth-bg{
+  position:absolute;inset:0;overflow:hidden;pointer-events:none;
+}
+.auth-bg-orb{
+  position:absolute;border-radius:50%;filter:blur(80px);opacity:.18;
+}
+.auth-bg-orb.o1{width:500px;height:500px;background:var(--accent);top:-120px;left:-100px;animation:orbFloat1 8s ease-in-out infinite}
+.auth-bg-orb.o2{width:380px;height:380px;background:#a78bfa;bottom:-80px;right:-60px;animation:orbFloat2 10s ease-in-out infinite}
+.auth-bg-orb.o3{width:260px;height:260px;background:var(--teal);top:40%;left:55%;animation:orbFloat3 7s ease-in-out infinite}
+@keyframes orbFloat1{0%,100%{transform:translate(0,0)}50%{transform:translate(30px,20px)}}
+@keyframes orbFloat2{0%,100%{transform:translate(0,0)}50%{transform:translate(-20px,30px)}}
+@keyframes orbFloat3{0%,100%{transform:translate(0,0)}50%{transform:translate(15px,-25px)}}
+
+.auth-grid{
+  position:relative;z-index:1;
+  display:grid;grid-template-columns:1fr 1fr;
+  width:900px;max-width:96vw;
+  min-height:560px;
+  background:var(--surface);
+  border:1px solid var(--border2);
+  border-radius:24px;
+  overflow:hidden;
+  box-shadow:0 32px 80px rgba(0,0,0,.6);
+}
+
+/* Left panel — branding */
+.auth-brand{
+  background:linear-gradient(155deg,#1a1630 0%,#0d0d1a 100%);
+  padding:48px 44px;
+  display:flex;flex-direction:column;
+  justify-content:space-between;
+  position:relative;overflow:hidden;
+}
+.auth-brand::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(111,93,232,.18),rgba(155,142,245,.06));
+}
+.auth-brand-content{position:relative;z-index:1}
+.auth-logo{display:flex;align-items:center;gap:12px;margin-bottom:40px}
+.auth-logo-mark{
+  width:42px;height:42px;
+  background:linear-gradient(135deg,#6f5de8,#9b8ef5);
+  border-radius:13px;display:flex;align-items:center;justify-content:center;
+  font-size:20px;box-shadow:0 6px 24px rgba(111,93,232,.5);
+}
+.auth-logo-text{font-family:var(--font-d);font-size:20px;font-weight:700;color:#fff;letter-spacing:-.4px}
+.auth-logo-text em{font-style:normal;color:#9b8ef5}
+.auth-headline{font-family:var(--font-d);font-size:28px;font-weight:800;color:#fff;line-height:1.25;margin-bottom:14px}
+.auth-headline em{font-style:normal;color:var(--accent2)}
+.auth-sub{font-size:13.5px;color:rgba(255,255,255,.45);line-height:1.65;margin-bottom:36px}
+.auth-features{display:flex;flex-direction:column;gap:12px}
+.auth-feat{display:flex;align-items:center;gap:11px;font-size:13px;color:rgba(255,255,255,.6)}
+.auth-feat-icon{width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0}
+.auth-brand-foot{position:relative;z-index:1}
+.auth-testimonial{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:16px 18px}
+.auth-testimonial-text{font-size:12.5px;color:rgba(255,255,255,.5);line-height:1.6;margin-bottom:10px}
+.auth-testimonial-author{display:flex;align-items:center;gap:9px}
+.auth-tav{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;font-family:var(--font-d)}
+.auth-tname{font-size:12px;color:rgba(255,255,255,.6);font-weight:500}
+
+/* Right panel — form */
+.auth-form-panel{
+  padding:44px 44px;
+  display:flex;flex-direction:column;
+  justify-content:center;
+  overflow-y:auto;
+}
+.auth-view{display:none;flex-direction:column;gap:0}
+.auth-view.active{display:flex}
+.auth-view-title{font-family:var(--font-d);font-size:22px;font-weight:800;margin-bottom:6px}
+.auth-view-sub{font-size:13px;color:var(--text3);margin-bottom:28px;line-height:1.5}
+.auth-view-sub a,.auth-link{color:var(--accent2);cursor:pointer;text-decoration:none;font-weight:500}
+.auth-view-sub a:hover,.auth-link:hover{text-decoration:underline}
+
+.auth-field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.auth-label{font-size:11px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:var(--text2);font-family:var(--font-d)}
+.auth-input-wrap{position:relative}
+.auth-input{
+  width:100%;padding:11px 14px 11px 40px;
+  background:var(--surface2);border:1px solid var(--border2);
+  border-radius:var(--radius-xs);
+  color:var(--text1);font-family:var(--font);font-size:13.5px;
+  outline:none;transition:border-color .2s,box-shadow .2s,background .2s;
+}
+.auth-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft);background:var(--surface3)}
+.auth-input::placeholder{color:var(--text3)}
+.auth-input-icon{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--text3);font-size:13px;pointer-events:none}
+.auth-input-toggle{position:absolute;right:13px;top:50%;transform:translateY(-50%);color:var(--text3);font-size:13px;cursor:pointer;transition:color .15s;background:none;border:none;padding:0}
+.auth-input-toggle:hover{color:var(--text1)}
+.auth-input.has-toggle{padding-right:40px}
+
+.auth-forgot{display:flex;justify-content:flex-end;margin-top:-8px;margin-bottom:4px}
+.auth-forgot a{font-size:12px;color:var(--text3);cursor:pointer}
+.auth-forgot a:hover{color:var(--accent2)}
+
+.auth-divider{display:flex;align-items:center;gap:10px;margin:16px 0;color:var(--text3);font-size:12px}
+.auth-divider::before,.auth-divider::after{content:'';flex:1;height:1px;background:var(--border2)}
+
+.auth-social-row{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:16px}
+.auth-social-btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  padding:10px;border-radius:var(--radius-xs);
+  background:var(--surface2);border:1px solid var(--border2);
+  color:var(--text2);font-family:var(--font);font-size:13px;font-weight:500;
+  cursor:pointer;transition:all .15s;
+}
+.auth-social-btn:hover{background:var(--surface3);border-color:var(--border3);color:var(--text1)}
+.auth-social-btn img{width:16px;height:16px}
+
+.auth-submit-btn{
+  width:100%;padding:13px;
+  background:linear-gradient(135deg,var(--accent),#8b7cf0);
+  border:none;border-radius:var(--radius-xs);
+  color:#fff;font-family:var(--font-d);font-size:14px;font-weight:700;
+  cursor:pointer;transition:opacity .2s,transform .15s,box-shadow .2s;
+  box-shadow:0 4px 24px var(--accent-glow);
+  margin-top:4px;letter-spacing:.2px;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.auth-submit-btn:hover{opacity:.9;transform:translateY(-1px);box-shadow:0 8px 32px var(--accent-glow)}
+.auth-submit-btn:active{transform:translateY(0)}
+.auth-submit-btn:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
+
+.auth-field-error{font-size:11.5px;color:var(--red);margin-top:3px;display:none;align-items:center;gap:4px}
+.auth-field-error.show{display:flex}
+.auth-input.error{border-color:var(--red);box-shadow:0 0 0 3px var(--red-soft)}
+
+.auth-strength{margin-top:6px}
+.auth-strength-bar{height:3px;background:var(--surface4);border-radius:3px;overflow:hidden;margin-bottom:4px}
+.auth-strength-fill{height:100%;border-radius:3px;transition:width .3s,background .3s;width:0}
+.auth-strength-label{font-size:10.5px;color:var(--text3)}
+
+.auth-terms{font-size:11.5px;color:var(--text3);line-height:1.5;margin-top:10px;text-align:center}
+.auth-terms a{color:var(--accent2);cursor:pointer}
+.auth-terms a:hover{text-decoration:underline}
+
+.auth-back-btn{display:flex;align-items:center;gap:6px;background:none;border:none;color:var(--text3);font-family:var(--font);font-size:13px;cursor:pointer;padding:0;margin-bottom:20px;transition:color .15s}
+.auth-back-btn:hover{color:var(--text1)}
+
+.auth-success-state{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding:20px 0}
+.auth-success-icon{width:64px;height:64px;background:var(--green-soft);border:1px solid rgba(34,211,165,.3);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;color:var(--green)}
+.auth-success-title{font-family:var(--font-d);font-size:20px;font-weight:800}
+.auth-success-sub{font-size:13px;color:var(--text3);line-height:1.6;max-width:260px}
+
+/* remember me */
+.auth-remember{display:flex;align-items:center;gap:8px;margin-bottom:14px;cursor:pointer}
+.auth-remember input[type=checkbox]{width:15px;height:15px;accent-color:var(--accent);cursor:pointer}
+.auth-remember span{font-size:13px;color:var(--text2)}
+
+/* account switcher on login */
+.saved-accounts{display:flex;flex-direction:column;gap:7px;margin-bottom:18px}
+.saved-account-item{
+  display:flex;align-items:center;gap:11px;
+  padding:10px 13px;background:var(--surface2);border:1px solid var(--border);
+  border-radius:var(--radius-xs);cursor:pointer;transition:all .15s;
+}
+.saved-account-item:hover{border-color:var(--accent);background:var(--accent-soft)}
+.sa-av{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;flex-shrink:0;font-family:var(--font-d)}
+.sa-info{flex:1;min-width:0}
+.sa-name{font-size:13px;font-weight:600}
+.sa-email{font-size:11.5px;color:var(--text3)}
+.sa-check{color:var(--accent2);font-size:13px}
+
+@media(max-width:700px){
+  .auth-grid{grid-template-columns:1fr}
+  .auth-brand{display:none}
+  .auth-form-panel{padding:32px 28px}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ AUTH OVERLAY ══ -->
+<div id="authOverlay">
+  <div class="auth-bg">
+    <div class="auth-bg-orb o1"></div>
+    <div class="auth-bg-orb o2"></div>
+    <div class="auth-bg-orb o3"></div>
+  </div>
+  <div class="auth-grid">
+
+    <!-- BRAND PANEL -->
+    <div class="auth-brand">
+      <div class="auth-brand-content">
+        <div class="auth-logo">
+          <div class="auth-logo-mark">✉</div>
+          <div class="auth-logo-text">Mail<em>Craft</em></div>
+        </div>
+        <div class="auth-headline">Write perfect emails<br>with <em>AI magic</em></div>
+        <div class="auth-sub">Generate professional, personalized emails in seconds. Save hours every week on your inbox.</div>
+        <div class="auth-features">
+          <div class="auth-feat"><div class="auth-feat-icon ic-green"><i class="fa-solid fa-wand-magic-sparkles"></i></div> AI-powered generation in seconds</div>
+          <div class="auth-feat"><div class="auth-feat-icon ic-blue"><i class="fa-solid fa-copy"></i></div> 12+ professional templates</div>
+          <div class="auth-feat"><div class="auth-feat-icon ic-amber"><i class="fa-solid fa-language"></i></div> 7 languages supported</div>
+          <div class="auth-feat"><div class="auth-feat-icon ic-purple"><i class="fa-solid fa-clock-rotate-left"></i></div> Full email history &amp; favorites</div>
+        </div>
+      </div>
+      <div class="auth-brand-foot">
+        <div class="auth-testimonial">
+          <div class="auth-testimonial-text">"MailCraft saves me at least 2 hours every week. The AI nails the tone every single time."</div>
+          <div class="auth-testimonial-author">
+            <div class="auth-tav">P</div>
+            <div class="auth-tname">Priya S. &middot; Product Manager at TechCorp</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FORM PANEL -->
+    <div class="auth-form-panel">
+
+      <!-- LOGIN VIEW -->
+      <div class="auth-view active" id="authLogin">
+        <div class="auth-view-title">Welcome back 👋</div>
+        <div class="auth-view-sub">Don't have an account? <a class="auth-link" onclick="showAuthView('authSignup')">Sign up free</a></div>
+        <div id="savedAccountsList"></div>
+        <div class="auth-social-row">
+          <button class="auth-social-btn" onclick="socialLogin('Google')">
+            <svg width="16" height="16" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.08 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.31-8.16 2.31-6.26 0-11.57-3.59-13.46-8.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+            Google
+          </button>
+          <button class="auth-social-btn" onclick="socialLogin('GitHub')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.929.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+            GitHub
+          </button>
+        </div>
+        <div class="auth-divider">or continue with email</div>
+        <div class="auth-field">
+          <div class="auth-label">Email Address</div>
+          <div class="auth-input-wrap"><i class="fa-regular fa-envelope auth-input-icon"></i>
+            <input class="auth-input" id="loginEmail" type="email" placeholder="you@example.com" autocomplete="email" onkeydown="if(event.key==='Enter')doLogin()"/>
+          </div>
+          <div class="auth-field-error" id="loginEmailErr"><i class="fa-solid fa-circle-exclamation"></i><span></span></div>
+        </div>
+        <div class="auth-field">
+          <div class="auth-label">Password</div>
+          <div class="auth-input-wrap"><i class="fa-solid fa-lock auth-input-icon"></i>
+            <input class="auth-input has-toggle" id="loginPass" type="password" placeholder="Your password" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()"/>
+            <button class="auth-input-toggle" type="button" onclick="togglePw('loginPass',this)"><i class="fa-regular fa-eye"></i></button>
+          </div>
+          <div class="auth-field-error" id="loginPassErr"><i class="fa-solid fa-circle-exclamation"></i><span></span></div>
+        </div>
+        <div class="auth-forgot"><a onclick="showAuthView('authForgot')">Forgot password?</a></div>
+        <label class="auth-remember"><input type="checkbox" id="rememberMe" checked><span>Remember me</span></label>
+        <button class="auth-submit-btn" id="loginBtn" onclick="doLogin()"><i class="fa-solid fa-arrow-right-to-bracket"></i> Sign In</button>
+        <div class="auth-terms">By signing in you agree to our <a>Terms of Service</a> &amp; <a>Privacy Policy</a></div>
+      </div>
+
+      <!-- SIGNUP VIEW -->
+      <div class="auth-view" id="authSignup">
+        <div class="auth-view-title">Create account ✨</div>
+        <div class="auth-view-sub">Already have an account? <a class="auth-link" onclick="showAuthView('authLogin')">Sign in</a></div>
+        <div class="auth-social-row">
+          <button class="auth-social-btn" onclick="socialLogin('Google')">
+            <svg width="16" height="16" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.08 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.31-8.16 2.31-6.26 0-11.57-3.59-13.46-8.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+            Google
+          </button>
+          <button class="auth-social-btn" onclick="socialLogin('GitHub')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.929.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+            GitHub
+          </button>
+        </div>
+        <div class="auth-divider">or sign up with email</div>
+        <div class="auth-field">
+          <div class="auth-label">Full Name</div>
+          <div class="auth-input-wrap"><i class="fa-regular fa-user auth-input-icon"></i>
+            <input class="auth-input" id="signupName" type="text" placeholder="Aditya Verma" autocomplete="name"/>
+          </div>
+          <div class="auth-field-error" id="signupNameErr"><i class="fa-solid fa-circle-exclamation"></i><span></span></div>
+        </div>
+        <div class="auth-field">
+          <div class="auth-label">Email Address</div>
+          <div class="auth-input-wrap"><i class="fa-regular fa-envelope auth-input-icon"></i>
+            <input class="auth-input" id="signupEmail" type="email" placeholder="you@example.com" autocomplete="email"/>
+          </div>
+          <div class="auth-field-error" id="signupEmailErr"><i class="fa-solid fa-circle-exclamation"></i><span></span></div>
+        </div>
+        <div class="auth-field">
+          <div class="auth-label">Password</div>
+          <div class="auth-input-wrap"><i class="fa-solid fa-lock auth-input-icon"></i>
+            <input class="auth-input has-toggle" id="signupPass" type="password" placeholder="Min. 8 characters" autocomplete="new-password" oninput="checkStrength(this.value)"/>
+            <button class="auth-input-toggle" type="button" onclick="togglePw('signupPass',this)"><i class="fa-regular fa-eye"></i></button>
+          </div>
+          <div class="auth-strength">
+            <div class="auth-strength-bar"><div class="auth-strength-fill" id="strengthFill"></div></div>
+            <div class="auth-strength-label" id="strengthLabel">Enter a password</div>
+          </div>
+          <div class="auth-field-error" id="signupPassErr"><i class="fa-solid fa-circle-exclamation"></i><span></span></div>
+        </div>
+        <div class="auth-field">
+          <div class="auth-label">Confirm Password</div>
+          <div class="auth-input-wrap"><i class="fa-solid fa-lock auth-input-icon"></i>
+            <input class="auth-input has-toggle" id="signupPass2" type="password" placeholder="Repeat password" autocomplete="new-password"/>
+            <button class="auth-input-toggle" type="button" onclick="togglePw('signupPass2',this)"><i class="fa-regular fa-eye"></i></button>
+          </div>
+          <div class="auth-field-error" id="signupPass2Err"><i class="fa-solid fa-circle-exclamation"></i><span></span></div>
+        </div>
+        <button class="auth-submit-btn" id="signupBtn" onclick="doSignup()"><i class="fa-solid fa-user-plus"></i> Create Account</button>
+        <div class="auth-terms">By creating an account you agree to our <a>Terms of Service</a> &amp; <a>Privacy Policy</a></div>
+      </div>
+
+      <!-- FORGOT PASSWORD VIEW -->
+      <div class="auth-view" id="authForgot">
+        <button class="auth-back-btn" onclick="showAuthView('authLogin')"><i class="fa-solid fa-arrow-left"></i> Back to sign in</button>
+        <div class="auth-view-title">Reset password 🔑</div>
+        <div class="auth-view-sub">Enter your email and we'll send you a reset link.</div>
+        <div class="auth-field">
+          <div class="auth-label">Email Address</div>
+          <div class="auth-input-wrap"><i class="fa-regular fa-envelope auth-input-icon"></i>
+            <input class="auth-input" id="forgotEmail" type="email" placeholder="you@example.com"/>
+          </div>
+          <div class="auth-field-error" id="forgotEmailErr"><i class="fa-solid fa-circle-exclamation"></i><span></span></div>
+        </div>
+        <button class="auth-submit-btn" onclick="doForgot()"><i class="fa-regular fa-paper-plane"></i> Send Reset Link</button>
+      </div>
+
+      <!-- FORGOT SUCCESS VIEW -->
+      <div class="auth-view" id="authForgotDone">
+        <div class="auth-success-state">
+          <div class="auth-success-icon"><i class="fa-regular fa-envelope"></i></div>
+          <div class="auth-success-title">Check your inbox!</div>
+          <div class="auth-success-sub">We've sent a reset link to <strong id="forgotEmailDisplay"></strong>. Check your spam folder too.</div>
+          <button class="auth-submit-btn" style="max-width:200px;margin-top:8px" onclick="showAuthView('authLogin')">Back to Sign In</button>
+        </div>
+      </div>
+
+    </div><!-- /form panel -->
+  </div><!-- /auth-grid -->
+</div><!-- /authOverlay -->
+
+<!-- SIDEBAR -->
+<div id="appShell" class="app-shell" style="display:contents">
+<aside class="sidebar">
+  <div class="sb-header">
+    <div class="logo">
+      <div class="logo-mark">✉</div>
+      <div class="logo-text">Mail<em>Craft</em></div>
+    </div>
+    <button class="new-btn" onclick="newEmail()"><i class="fa-solid fa-plus"></i> New Email</button>
+  </div>
+  <nav class="sb-nav">
+    <div class="nav-lbl">Main</div>
+    <div class="nav-item active" data-page="generate" onclick="navigate('generate',this)"><i class="fa-solid fa-wand-magic-sparkles"></i> Generate Email</div>
+    <div class="nav-item" data-page="dashboard" onclick="navigate('dashboard',this)"><i class="fa-solid fa-table-cells-large"></i> Dashboard</div>
+    <div class="nav-item" data-page="templates" onclick="navigate('templates',this)"><i class="fa-solid fa-copy"></i> Templates <span class="nav-badge">12</span></div>
+    <div class="nav-lbl">Library</div>
+    <div class="nav-item" data-page="history" onclick="navigate('history',this)"><i class="fa-solid fa-clock-rotate-left"></i> History <span class="nav-badge" id="historyBadge">0</span></div>
+    <div class="nav-item" data-page="favorites" onclick="navigate('favorites',this)"><i class="fa-solid fa-heart"></i> Favorites <span class="nav-badge" id="favBadge">0</span></div>
+    <div class="nav-item" data-page="contacts" onclick="navigate('contacts',this)"><i class="fa-solid fa-address-book"></i> Contacts</div>
+    <div class="nav-lbl">Account</div>
+    <div class="nav-item" data-page="settings" onclick="navigate('settings',this)"><i class="fa-solid fa-gear"></i> Settings</div>
+    <div class="nav-item" data-page="upgrade" onclick="navigate('upgrade',this)"><i class="fa-solid fa-crown"></i> Upgrade</div>
+  </nav>
+  <div class="sb-foot">
+    <div class="user-row" onclick="navigate('settings',document.querySelector('[data-page=settings]'))">
+      <div class="user-av" id="sidebarAvatar">A</div>
+      <div>
+        <div class="user-name" id="sidebarName">Aditya Verma</div>
+        <div class="user-email" id="sidebarEmail">aditya@email.com</div>
+      </div>
+    </div>
+    <div style="margin-top:6px;padding:0 4px">
+      <button onclick="doLogout()" style="display:flex;align-items:center;gap:8px;width:100%;padding:8px 11px;border-radius:var(--radius-xs);background:none;border:none;color:var(--text3);font-family:var(--font);font-size:13px;cursor:pointer;transition:all .15s" onmouseover="this.style.background='var(--red-soft)';this.style.color='var(--red)'" onmouseout="this.style.background='none';this.style.color='var(--text3)'">
+        <i class="fa-solid fa-right-from-bracket" style="width:15px;font-size:12px"></i> Sign Out
+      </button>
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+  <header class="topbar">
+    <div class="tb-left">
+      <h1 id="pageTitle">Welcome back, Aditya! 👋</h1>
+      <p id="pageSubtitle">Create professional emails in seconds with AI</p>
+    </div>
+    <div class="tb-right">
+      <div class="credits-pill" onclick="navigate('upgrade',document.querySelector('[data-page=upgrade]'))">
+        <i class="fa-solid fa-bolt"></i> <span id="creditsCount">1,250</span> credits
+      </div>
+      <div class="icon-btn" onclick="toggleTheme()" title="Toggle theme">
+        <i class="fa-regular fa-moon" id="themeIcon"></i>
+      </div>
+      <div class="icon-btn" style="position:relative" onclick="toggleNotif(event)">
+        <i class="fa-regular fa-bell"></i>
+        <div class="n-dot-badge" id="notifDot"></div>
+        <div class="notif-drop" id="notifDrop">
+          <div class="notif-drop-head">Notifications<span class="mark-all" onclick="markAllRead(event)">Mark all read</span></div>
+          <div id="notifList"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- PAGE: GENERATE -->
+  <div class="page active" id="page-generate">
+    <div class="gen-grid">
+      <div class="gen-left">
+        <div><div class="pane-title">Email Details</div><div class="pane-sub">Fill in the details to generate your email</div></div>
+        <div class="form-group">
+          <label class="form-label"><i class="fa-regular fa-envelope"></i> Email Type</label>
+          <div class="sel-wrap"><select class="form-select" id="emailType">
+            <option value="professional">Professional</option><option value="casual">Casual</option>
+            <option value="formal">Formal</option><option value="cold outreach">Cold Outreach</option>
+            <option value="follow-up">Follow Up</option><option value="apology">Apology</option>
+            <option value="thank-you">Thank You</option><option value="complaint">Complaint</option>
+            <option value="sales pitch">Sales Pitch</option><option value="newsletter">Newsletter</option>
+          </select><i class="fa-solid fa-chevron-down sel-arrow"></i></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label"><i class="fa-regular fa-user"></i> To (Recipient)</label>
+          <input class="form-input" id="recipient" type="text" placeholder="e.g. hr@microsoft.com or Hiring Manager" list="contactSuggestions"/>
+          <datalist id="contactSuggestions"></datalist>
+        </div>
+        <div class="form-group">
+          <label class="form-label"><i class="fa-solid fa-tag"></i> Subject / Purpose</label>
+          <input class="form-input" id="subject" type="text" placeholder="e.g. Request for Internship Opportunity"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label"><i class="fa-regular fa-face-smile"></i> Tone</label>
+          <div class="sel-wrap"><select class="form-select" id="tone">
+            <option value="formal">Formal</option><option value="friendly">Friendly</option>
+            <option value="persuasive">Persuasive</option><option value="concise">Concise</option>
+            <option value="empathetic">Empathetic</option><option value="assertive">Assertive</option>
+            <option value="humorous">Humorous</option>
+          </select><i class="fa-solid fa-chevron-down sel-arrow"></i></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label"><i class="fa-solid fa-list-ul"></i> Key Points <span class="opt-tag">(Optional)</span></label>
+          <textarea class="form-textarea" id="keyPoints" rows="4" placeholder="Add any key points you want included…" maxlength="300" oninput="document.getElementById('charCount').textContent=this.value.length"></textarea>
+          <div class="char-count"><span id="charCount">0</span>/300</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label"><i class="fa-solid fa-user-pen"></i> Sender Name</label>
+          <input class="form-input" id="senderName" type="text" placeholder="Your name" value="Aditya Verma"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label"><i class="fa-solid fa-language"></i> Language</label>
+          <div class="sel-wrap"><select class="form-select" id="emailLang">
+            <option value="English">English</option><option value="Hindi">Hindi</option>
+            <option value="Spanish">Spanish</option><option value="French">French</option>
+            <option value="German">German</option><option value="Portuguese">Portuguese</option>
+            <option value="Arabic">Arabic</option>
+          </select><i class="fa-solid fa-chevron-down sel-arrow"></i></div>
+        </div>
+        <button class="gen-btn" id="generateBtn" onclick="generateEmail()">
+          <span class="spin" id="genSpinner" style="display:none"></span>
+          <i class="fa-solid fa-wand-magic-sparkles" id="genIcon"></i>
+          <span id="genBtnText">Generate Email</span>
+        </button>
+      </div>
+      <div class="gen-right">
+        <div class="out-header">
+          <div class="out-left">
+            <div class="pane-title">Generated Email</div>
+            <div class="status-badge waiting" id="statusBadge"><i class="fa-solid fa-circle" style="font-size:7px"></i>&nbsp;Waiting</div>
+          </div>
+          <div class="out-btns">
+            <div class="out-btn" id="starBtn" title="Save to favorites" onclick="toggleFavorite()"><i class="fa-regular fa-star"></i></div>
+            <div class="out-btn" title="Clear" onclick="clearOutput()"><i class="fa-regular fa-trash-can"></i></div>
+          </div>
+        </div>
+        <div class="subj-row">
+          <span class="subj-label">Subject</span>
+          <span class="subj-val" id="outputSubject">—</span>
+          <button class="copy-subj" onclick="copySubject()" title="Copy subject"><i class="fa-regular fa-copy"></i></button>
+        </div>
+        <div class="email-out" id="emailOutput">
+          <div class="ph-state">
+            <div class="ph-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+            <p class="ph-text">Fill in the details on the left<br>and click <strong style="color:var(--accent2)">Generate Email</strong></p>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="copyEmail()"><i class="fa-regular fa-copy"></i> Copy</button>
+          <button class="btn btn-secondary" onclick="downloadEmail()"><i class="fa-solid fa-download"></i> Download</button>
+          <button class="btn btn-secondary" onclick="regenerate()"><i class="fa-solid fa-rotate"></i> Regenerate</button>
+          <button class="btn btn-secondary" onclick="sendEmailAction()"><i class="fa-solid fa-paper-plane"></i> Send</button>
+        </div>
+      </div>
+    </div>
+    <div class="tpl-strip">
+      <div class="tpl-strip-hdr">
+        <div class="tpl-strip-title">Popular Templates</div>
+        <button class="view-all-btn" onclick="navigate('templates',document.querySelector('[data-page=templates]'))">View All →</button>
+      </div>
+      <div class="tpl-row" id="bottomTemplates"></div>
+    </div>
+  </div>
+
+  <!-- PAGE: DASHBOARD -->
+  <div class="page" id="page-dashboard">
+    <div class="page-scroll">
+      <div class="stats-grid" id="statsGrid"></div>
+      <div class="dash-cols">
+        <div class="dash-card"><div class="dash-card-title">Recent Activity</div><div id="activityFeed"></div></div>
+        <div class="dash-card"><div class="dash-card-title">Email Types Used</div><div id="typesChart"></div></div>
+      </div>
+      <div style="font-family:var(--font-d);font-size:13px;font-weight:700;margin-bottom:12px">Recent Emails</div>
+      <div id="dashRecentEmails"></div>
+    </div>
+  </div>
+
+  <!-- PAGE: TEMPLATES -->
+  <div class="page" id="page-templates">
+    <div class="page-header" style="margin-bottom:16px"><h2>Templates</h2><p>Choose a template to get started quickly</p></div>
+    <div class="page-scroll" style="padding-top:0"><div class="tpl-page-grid" id="templatesPageGrid"></div></div>
+  </div>
+
+  <!-- PAGE: HISTORY -->
+  <div class="page" id="page-history">
+    <div class="hist-toolbar">
+      <div class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input type="text" placeholder="Search history…" id="historySearch" oninput="renderHistory()"/></div>
+      <select class="filter-sel" id="historyFilter" onchange="renderHistory()">
+        <option value="all">All Types</option><option value="professional">Professional</option>
+        <option value="formal">Formal</option><option value="casual">Casual</option>
+        <option value="follow-up">Follow Up</option><option value="thank-you">Thank You</option>
+      </select>
+      <button class="clear-btn" onclick="clearAllHistory()"><i class="fa-solid fa-trash"></i> Clear All</button>
+    </div>
+    <div class="hist-list" id="historyList"></div>
+  </div>
+
+  <!-- PAGE: FAVORITES -->
+  <div class="page" id="page-favorites">
+    <div class="page-header"><h2>Favorites</h2><p>Your saved emails</p></div>
+    <div class="hist-list" id="favoritesList"></div>
+  </div>
+
+  <!-- PAGE: CONTACTS -->
+  <div class="page" id="page-contacts">
+    <div class="contacts-toolbar">
+      <div class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input type="text" placeholder="Search contacts…" id="contactSearch" oninput="renderContacts()"/></div>
+      <button class="add-c-btn" onclick="openAddContact()"><i class="fa-solid fa-user-plus"></i> Add Contact</button>
+    </div>
+    <div class="contacts-grid" id="contactsGrid"></div>
+  </div>
+
+  <!-- PAGE: SETTINGS -->
+  <div class="page" id="page-settings">
+    <div class="settings-wrap">
+      <div class="st-nav">
+        <div class="stnav-item active" data-stab="profile" onclick="switchSettingsTab('profile',this)"><i class="fa-solid fa-user"></i> Profile</div>
+        <div class="stnav-item" data-stab="appearance" onclick="switchSettingsTab('appearance',this)"><i class="fa-solid fa-palette"></i> Appearance</div>
+        <div class="stnav-item" data-stab="notifications" onclick="switchSettingsTab('notifications',this)"><i class="fa-solid fa-bell"></i> Notifications</div>
+        <div class="stnav-item" data-stab="account" onclick="switchSettingsTab('account',this)"><i class="fa-solid fa-shield-halved"></i> Account</div>
+        <div class="stnav-item" data-stab="api" onclick="switchSettingsTab('api',this)"><i class="fa-solid fa-key"></i> API &amp; Usage</div>
+      </div>
+      <div class="st-content" id="settingsContent"></div>
+    </div>
+  </div>
+
+  <!-- PAGE: UPGRADE -->
+  <div class="page" id="page-upgrade">
+    <div class="page-scroll">
+      <div class="upgrade-hero"><h2>Upgrade Your Plan ✨</h2><p>Unlock unlimited AI email generation and premium features</p></div>
+      <div class="plans-grid" id="plansGrid"></div>
+    </div>
+  </div>
+</main>
+</div><!-- /appShell -->
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="modalBox">
+    <div class="modal-head">
+      <div class="modal-title" id="modalTitle"></div>
+      <button class="modal-close" onclick="closeModalDirect()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-foot" id="modalFoot"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"><i class="fa-solid fa-circle-check" id="toastIcon"></i><span id="toastMsg">Done!</span></div>
+
+<script>
+// ── STATE ──────────────────────────────────────────────────────────────────────
+let emails_history = JSON.parse(localStorage.getItem('mc_history')   || '[]');
+let favorites      = JSON.parse(localStorage.getItem('mc_favorites') || '[]');
+let contacts       = JSON.parse(localStorage.getItem('mc_contacts')  || JSON.stringify([
+  {id:1,name:'Priya Sharma',  email:'priya@techcorp.in',   color:'#7c6af7'},
+  {id:2,name:'Rahul Mehta',   email:'rahul.m@startup.io',  color:'#34d399'},
+  {id:3,name:'Sarah Johnson', email:'sarah.j@gmail.com',   color:'#f87171'},
+]));
+let settings_data = JSON.parse(localStorage.getItem('mc_settings') || JSON.stringify({
+  name:'Aditya Verma', email:'aditya@email.com',
+  theme:'dark', emailNotif:true, browserNotif:false,
+  autoSave:true, signature:'Best regards,\n{name}',
+  defaultTone:'formal', credits:1250
+}));
+let notifs = JSON.parse(localStorage.getItem('mc_notifs') || JSON.stringify([
+  {id:1,text:'Your email "Internship at Microsoft" was generated.',time:'2 min ago',read:false},
+  {id:2,text:'New template "Sales Pitch Pro" available.',time:'1 hr ago',read:false},
+  {id:3,text:'You have 1,250 credits remaining.',time:'Today',read:true},
+]));
+
+let genSubject='', genBody='', lastParams=null, isGenerating=false;
+let toastTimer, isStarred=false, notifOpen=false, currentStab='profile';
+let contactIdCtr = contacts.length ? Math.max(...contacts.map(c=>c.id))+1 : 1;
+
+// ── TEMPLATES ──────────────────────────────────────────────────────────────────
+const TEMPLATES = [
+  {key:'job',       name:'Job Application',   desc:'Apply for a job professionally',      icon:'fa-solid fa-briefcase',          color:'ic-green',  type:'professional', tone:'formal',     recipient:'Hiring Manager',   subject:'Job Application — [Position]',              points:'Highlight relevant experience, passion for the role, available for interview'},
+  {key:'followup',  name:'Follow Up',         desc:'Follow up on a previous email',       icon:'fa-solid fa-clock',              color:'ic-blue',   type:'follow-up',    tone:'friendly',   recipient:'',                 subject:'Following Up on My Previous Email',          points:'Politely check if they received the previous message, express continued interest'},
+  {key:'thankyou',  name:'Thank You',         desc:'Express gratitude politely',          icon:'fa-solid fa-heart',              color:'ic-red',    type:'thank-you',    tone:'friendly',   recipient:'',                 subject:'Thank You for Your Time',                   points:'Express gratitude, mention specific help received, looking forward to staying in touch'},
+  {key:'meeting',   name:'Meeting Request',   desc:'Schedule a meeting or sync',          icon:'fa-solid fa-calendar',           color:'ic-purple', type:'professional', tone:'formal',     recipient:'',                 subject:'Meeting Request — Quick Sync',               points:'Request 30 min meeting, suggest 2-3 time slots, include meeting purpose'},
+  {key:'leave',     name:'Leave Request',     desc:'Request time off from work',          icon:'fa-solid fa-plane',              color:'ic-red',    type:'formal',       tone:'formal',     recipient:'Manager',          subject:'Leave Request — Personal Reasons',           points:'Request leave from [date] to [date], willing to handover tasks'},
+  {key:'apology',   name:'Apology Email',     desc:'Apologize professionally',            icon:'fa-regular fa-face-sad-cry',     color:'ic-amber',  type:'apology',      tone:'empathetic', recipient:'',                 subject:'Sincere Apology for the Inconvenience',      points:'Take full responsibility, explain what went wrong, outline steps to fix it'},
+  {key:'sales',     name:'Sales Pitch',       desc:'Pitch your product or service',       icon:'fa-solid fa-chart-line',         color:'ic-green',  type:'sales pitch',  tone:'persuasive', recipient:'',                 subject:'A Solution That Can Help Your Business',     points:'Highlight key benefit, social proof, clear CTA, limited time offer'},
+  {key:'complaint', name:'Complaint',         desc:'Lodge a formal complaint',            icon:'fa-solid fa-triangle-exclamation',color:'ic-amber', type:'complaint',    tone:'assertive',  recipient:'Customer Support', subject:'Formal Complaint Regarding [Issue]',         points:'Describe the issue clearly, mention dates, state desired resolution'},
+  {key:'newsletter',name:'Newsletter',        desc:'Write a newsletter email',            icon:'fa-solid fa-newspaper',          color:'ic-teal',   type:'newsletter',   tone:'friendly',   recipient:'Subscribers',      subject:'[Company] Monthly Update — [Month]',         points:'Share 3 updates, include a tip, end with CTA'},
+  {key:'intro',     name:'Introduction',      desc:'Introduce yourself or company',       icon:'fa-solid fa-user-tie',           color:'ic-blue',   type:'professional', tone:'friendly',   recipient:'',                 subject:'Introduction — [Your Name / Company]',      points:'Brief background, reason for reaching out, next steps'},
+  {key:'feedback',  name:'Request Feedback',  desc:'Ask for feedback or review',          icon:'fa-solid fa-star',               color:'ic-purple', type:'professional', tone:'friendly',   recipient:'',                 subject:'Would Love Your Feedback!',                 points:'Mention context, keep it short, provide feedback link or question'},
+  {key:'congrats',  name:'Congratulations',   desc:'Celebrate an achievement',            icon:'fa-solid fa-trophy',             color:'ic-amber',  type:'casual',       tone:'friendly',   recipient:'',                 subject:'Congratulations on Your Achievement!',      points:'Mention specific achievement, express genuine happiness, offer support'},
+];
+
+// ── NAVIGATION ─────────────────────────────────────────────────────────────────
+const PAGE_META = {
+  generate: {title:"Welcome back, {name}! 👋", sub:"Create professional emails in seconds with AI"},
+  dashboard:{title:"Dashboard", sub:"Overview of your email activity"},
+  templates:{title:"Templates", sub:"Browse and use pre-built email templates"},
+  history:  {title:"Email History", sub:"All your generated emails"},
+  favorites:{title:"Favorites", sub:"Your saved emails"},
+  contacts: {title:"Contacts", sub:"Manage your email contacts"},
+  settings: {title:"Settings", sub:"Customize your experience"},
+  upgrade:  {title:"Upgrade to Pro", sub:"Unlock unlimited email generation"},
+};
+function navigate(page, navEl){
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  if(navEl) navEl.classList.add('active');
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  const m=PAGE_META[page], nm=settings_data.name.split(' ')[0];
+  document.getElementById('pageTitle').textContent=m.title.replace('{name}',nm);
+  document.getElementById('pageSubtitle').textContent=m.sub;
+  closeNotifDrop();
+  if(page==='dashboard') renderDashboard();
+  if(page==='templates') renderTemplatesPage();
+  if(page==='history')   renderHistory();
+  if(page==='favorites') renderFavorites();
+  if(page==='contacts')  renderContacts();
+  if(page==='settings')  renderSettings(currentStab);
+  if(page==='upgrade')   renderUpgrade();
+  if(page==='generate')  renderBottomTemplates();
+}
+
+// ── GENERATE ───────────────────────────────────────────────────────────────────
+async function generateEmail(){
+  if(isGenerating) return;
+  const emailType=document.getElementById('emailType').value;
+  const recipient=document.getElementById('recipient').value.trim();
+  const subject  =document.getElementById('subject').value.trim();
+  const tone     =document.getElementById('tone').value;
+  const keyPoints=document.getElementById('keyPoints').value.trim();
+  const senderName=document.getElementById('senderName').value.trim()||settings_data.name;
+  const lang     =document.getElementById('emailLang').value;
+
+  if(!recipient){showToast('Please enter a recipient.','error');return;}
+  if(!subject){showToast('Please enter a subject/purpose.','error');return;}
+
+  isGenerating=true; isStarred=false;
+  const btn=document.getElementById('generateBtn');
+  btn.disabled=true;
+  document.getElementById('genSpinner').style.display='inline-block';
+  document.getElementById('genIcon').style.display='none';
+  document.getElementById('genBtnText').textContent='Generating…';
+  setStatus('generating');
+
+  const el=document.getElementById('emailOutput');
+  el.innerHTML='<div style="padding:10px 0;color:var(--text3);font-size:13px;display:flex;align-items:center;gap:9px"><span class="spin" style="border-top-color:var(--accent)"></span> Crafting your email…</div>';
+  el.classList.remove('has-content');
+  document.getElementById('outputSubject').textContent='…';
+  updateStarBtn();
+  lastParams={emailType,recipient,subject,tone,keyPoints,senderName,lang};
+
+  const prompt=`Write a ${tone} ${emailType} email in ${lang}.
+To: ${recipient}
+Subject/Purpose: ${subject}
+Sender name: ${senderName}
+${keyPoints?'Key points:\n'+keyPoints:''}
+
+Respond ONLY with a valid JSON object, no markdown fences, no extra text:
+{"subject":"...","body":"..."}
+
+The body must be a complete professional email with greeting, paragraphs, and sign-off. Use \\n for line breaks. Sign off with the sender name.`;
+
+  try{
+    const resp=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+      body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,messages:[{role:'user',content:prompt}]})
+    });
+    const data=await resp.json();
+    if(!resp.ok) throw new Error(data.error?.message||'API error '+resp.status);
+    const raw=(data.content||[]).map(b=>b.text||'').join('');
+    const parsed=JSON.parse(raw.replace(/```json|```/g,'').trim());
+    genSubject=parsed.subject||subject;
+    genBody=parsed.body||'';
+    document.getElementById('outputSubject').textContent=genSubject;
+    typewriter(el,genBody);
+    setStatus('done');
+    showToast('Email generated!','success');
+    addToHistory({subject:genSubject,body:genBody,to:recipient,type:emailType,tone,time:new Date().toLocaleString()});
+    settings_data.credits=Math.max(0,settings_data.credits-1);
+    document.getElementById('creditsCount').textContent=settings_data.credits.toLocaleString();
+    saveSettings();
+  }catch(err){
+    el.innerHTML=`<div style="color:var(--red);font-size:13px;padding:8px 0"><i class="fa-solid fa-triangle-exclamation"></i> ${esc(err.message)}<br><span style="color:var(--text3);font-size:12px;margin-top:4px;display:block">Check your connection and try again.</span></div>`;
+    setStatus('waiting');
+    showToast('Generation failed.','error');
+  }
+  isGenerating=false; btn.disabled=false;
+  document.getElementById('genSpinner').style.display='none';
+  document.getElementById('genIcon').style.display='inline';
+  document.getElementById('genBtnText').textContent='Generate Email';
+}
+
+function typewriter(el,text){
+  el.innerHTML=''; el.classList.add('has-content');
+  const cursor=document.createElement('span');
+  cursor.className='typing-cursor'; el.appendChild(cursor);
+  let i=0;
+  (function tick(){
+    if(i>=text.length){cursor.remove();return;}
+    const ch=text[i++];
+    if(ch==='\n') cursor.insertAdjacentHTML('beforebegin','<br>');
+    else cursor.insertAdjacentText('beforebegin',ch);
+    setTimeout(tick,6);
+  })();
+}
+function setStatus(s){
+  const b=document.getElementById('statusBadge');
+  b.className='status-badge '+s;
+  const map={waiting:'<i class="fa-solid fa-circle" style="font-size:7px"></i>&nbsp;Waiting',generating:'<i class="fa-solid fa-circle-notch fa-spin" style="font-size:10px"></i>&nbsp;Generating',done:'<i class="fa-solid fa-circle-check" style="font-size:10px"></i>&nbsp;Done'};
+  b.innerHTML=map[s];
+}
+function copyEmail(){
+  if(!genBody){showToast('No email to copy.','error');return;}
+  navigator.clipboard.writeText('Subject: '+genSubject+'\n\n'+genBody).then(()=>showToast('Copied!','success'));
+}
+function copySubject(){
+  if(!genSubject||genSubject==='—'){showToast('No subject yet.','error');return;}
+  navigator.clipboard.writeText(genSubject).then(()=>showToast('Subject copied!','success'));
+}
+function downloadEmail(){
+  if(!genBody){showToast('No email to download.','error');return;}
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob(['Subject: '+genSubject+'\n\n'+genBody],{type:'text/plain'}));
+  a.download=(genSubject||'email').replace(/[^a-z0-9]/gi,'_')+'.txt';
+  a.click(); showToast('Downloaded!','success');
+}
+function regenerate(){ if(!lastParams){showToast('Generate an email first.','error');return;} generateEmail(); }
+function sendEmailAction(){
+  if(!genBody){showToast('Generate an email first.','error');return;}
+  window.open('mailto:'+(lastParams?.recipient||'')+'?subject='+encodeURIComponent(genSubject)+'&body='+encodeURIComponent(genBody),'_blank');
+  showToast('Opening mail client…','info');
+}
+function clearOutput(){
+  genSubject=''; genBody=''; isStarred=false;
+  document.getElementById('outputSubject').textContent='—';
+  document.getElementById('emailOutput').innerHTML='<div class="ph-state"><div class="ph-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div><p class="ph-text">Fill in the details on the left<br>and click <strong style="color:var(--accent2)">Generate Email</strong></p></div>';
+  document.getElementById('emailOutput').classList.remove('has-content');
+  setStatus('waiting'); updateStarBtn();
+}
+function newEmail(){
+  navigate('generate',document.querySelector('[data-page=generate]'));
+  ['recipient','subject','keyPoints'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('charCount').textContent='0';
+  clearOutput();
+}
+
+// ── FAVORITES ──────────────────────────────────────────────────────────────────
+function toggleFavorite(){
+  if(!genBody){showToast('Generate an email first.','error');return;}
+  if(isStarred){
+    favorites=favorites.filter(f=>!(f.subject===genSubject&&f.body===genBody));
+    isStarred=false; showToast('Removed from favorites.','info');
+  } else {
+    favorites.unshift({id:Date.now(),subject:genSubject,body:genBody,to:lastParams?.recipient||'',time:new Date().toLocaleString()});
+    isStarred=true; showToast('Saved to favorites!','success');
+  }
+  localStorage.setItem('mc_favorites',JSON.stringify(favorites));
+  updateStarBtn(); updateBadges();
+}
+function updateStarBtn(){
+  const b=document.getElementById('starBtn');
+  b.innerHTML=isStarred?'<i class="fa-solid fa-star"></i>':'<i class="fa-regular fa-star"></i>';
+  isStarred?b.classList.add('starred'):b.classList.remove('starred');
+}
+
+// ── HISTORY ────────────────────────────────────────────────────────────────────
+function addToHistory(entry){
+  entry.id=Date.now();
+  emails_history.unshift(entry);
+  if(emails_history.length>100) emails_history.pop();
+  localStorage.setItem('mc_history',JSON.stringify(emails_history));
+  addNotif('Email "'+entry.subject.substring(0,35)+'…" generated.');
+  updateBadges();
+}
+function renderHistory(){
+  const q=(document.getElementById('historySearch')?.value||'').toLowerCase();
+  const f=document.getElementById('historyFilter')?.value||'all';
+  const list=emails_history.filter(e=>(!q||(e.subject+e.to).toLowerCase().includes(q))&&(f==='all'||e.type===f));
+  const el=document.getElementById('historyList');
+  if(!list.length){el.innerHTML='<div class="empty-state"><div class="empty-icon"><i class="fa-solid fa-inbox"></i></div><div class="empty-title">No emails found</div><div class="empty-sub">Generate some emails to see them here</div></div>';return;}
+  el.innerHTML=list.map(e=>`
+    <div class="hist-item">
+      <div class="hist-icon ic-purple"><i class="fa-solid fa-envelope"></i></div>
+      <div class="hist-body">
+        <div class="hist-subj">${esc(e.subject)}</div>
+        <div class="hist-meta">To: ${esc(e.to)} &middot; ${e.type} &middot; ${e.time}</div>
+        <div class="hist-preview">${esc((e.body||'').replace(/\n/g,' ').substring(0,80))}…</div>
+      </div>
+      <div class="hist-actions">
+        <div class="h-btn" title="Copy" onclick="copyHistItem(${e.id})"><i class="fa-regular fa-copy"></i></div>
+        <div class="h-btn" title="Load" onclick="loadHistItem(${e.id})"><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
+        <div class="h-btn" title="Favorite" onclick="favHistItem(${e.id})"><i class="fa-regular fa-star"></i></div>
+        <div class="h-btn danger" title="Delete" onclick="deleteHistItem(${e.id})"><i class="fa-solid fa-trash"></i></div>
+      </div>
+    </div>`).join('');
+}
+function copyHistItem(id){const e=emails_history.find(x=>x.id===id);if(!e)return;navigator.clipboard.writeText('Subject: '+e.subject+'\n\n'+e.body).then(()=>showToast('Copied!','success'));}
+function loadHistItem(id){
+  const e=emails_history.find(x=>x.id===id);if(!e)return;
+  navigate('generate',document.querySelector('[data-page=generate]'));
+  genSubject=e.subject;genBody=e.body;
+  document.getElementById('outputSubject').textContent=e.subject;
+  const out=document.getElementById('emailOutput');
+  out.innerHTML='';out.classList.add('has-content');out.style.whiteSpace='pre-wrap';out.textContent=e.body;
+  setStatus('done');showToast('Email loaded.','success');
+}
+function favHistItem(id){
+  const e=emails_history.find(x=>x.id===id);if(!e)return;
+  if(favorites.some(f=>f.subject===e.subject&&f.body===e.body)){showToast('Already in favorites.','info');return;}
+  favorites.unshift({id:Date.now(),subject:e.subject,body:e.body,to:e.to,time:new Date().toLocaleString()});
+  localStorage.setItem('mc_favorites',JSON.stringify(favorites));updateBadges();showToast('Added to favorites!','success');
+}
+function deleteHistItem(id){emails_history=emails_history.filter(x=>x.id!==id);localStorage.setItem('mc_history',JSON.stringify(emails_history));renderHistory();updateBadges();showToast('Deleted.','info');}
+function clearAllHistory(){openModal('Clear History','<p style="font-size:14px;color:var(--text2);line-height:1.6">Are you sure you want to delete all history? This cannot be undone.</p>',[{label:'Cancel',cls:'m-cancel',fn:'closeModalDirect()'},{label:'Clear All',cls:'m-ok',style:'background:var(--red)',fn:'confirmClearHistory()'}]);}
+function confirmClearHistory(){emails_history=[];localStorage.setItem('mc_history',JSON.stringify(emails_history));renderHistory();updateBadges();closeModalDirect();showToast('History cleared.','info');}
+
+// ── FAVORITES PAGE ─────────────────────────────────────────────────────────────
+function renderFavorites(){
+  const el=document.getElementById('favoritesList');
+  if(!favorites.length){el.innerHTML='<div class="empty-state"><div class="empty-icon"><i class="fa-solid fa-heart"></i></div><div class="empty-title">No favorites yet</div><div class="empty-sub">Star generated emails to save them here</div></div>';return;}
+  el.innerHTML=favorites.map(e=>`
+    <div class="hist-item">
+      <div class="hist-icon ic-red"><i class="fa-solid fa-heart"></i></div>
+      <div class="hist-body">
+        <div class="hist-subj">${esc(e.subject)}</div>
+        <div class="hist-meta">To: ${esc(e.to||'—')} &middot; ${e.time}</div>
+        <div class="hist-preview">${esc((e.body||'').replace(/\n/g,' ').substring(0,80))}…</div>
+      </div>
+      <div class="hist-actions">
+        <div class="h-btn" title="Copy" onclick="copyFavItem(${e.id})"><i class="fa-regular fa-copy"></i></div>
+        <div class="h-btn" title="Load" onclick="loadFavItem(${e.id})"><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
+        <div class="h-btn danger" title="Remove" onclick="removeFav(${e.id})"><i class="fa-solid fa-trash"></i></div>
+      </div>
+    </div>`).join('');
+}
+function copyFavItem(id){const e=favorites.find(x=>x.id===id);if(!e)return;navigator.clipboard.writeText('Subject: '+e.subject+'\n\n'+e.body).then(()=>showToast('Copied!','success'));}
+function loadFavItem(id){
+  const e=favorites.find(x=>x.id===id);if(!e)return;
+  navigate('generate',document.querySelector('[data-page=generate]'));
+  genSubject=e.subject;genBody=e.body;
+  document.getElementById('outputSubject').textContent=e.subject;
+  const out=document.getElementById('emailOutput');out.innerHTML='';out.classList.add('has-content');out.textContent=e.body;
+  setStatus('done');showToast('Email loaded.','success');
+}
+function removeFav(id){favorites=favorites.filter(x=>x.id!==id);localStorage.setItem('mc_favorites',JSON.stringify(favorites));renderFavorites();updateBadges();showToast('Removed.','info');}
+
+// ── CONTACTS ───────────────────────────────────────────────────────────────────
+const AV_COLORS=['#7c6af7','#34d399','#f87171','#fbbf24','#60a5fa','#2dd4bf','#a78bfa','#fb923c'];
+function renderContacts(){
+  const q=(document.getElementById('contactSearch')?.value||'').toLowerCase();
+  const list=contacts.filter(c=>!q||(c.name+' '+c.email).toLowerCase().includes(q));
+  const el=document.getElementById('contactsGrid');
+  if(!list.length){el.innerHTML='<div class="empty-state" style="grid-column:1/-1"><div class="empty-icon"><i class="fa-solid fa-address-book"></i></div><div class="empty-title">No contacts</div><div class="empty-sub">Add contacts to quickly fill recipients</div></div>';return;}
+  el.innerHTML=list.map(c=>`
+    <div class="contact-card">
+      <div class="c-av" style="background:${c.color}">${c.name.charAt(0)}</div>
+      <div class="c-name">${esc(c.name)}</div>
+      <div class="c-email">${esc(c.email)}</div>
+      <div class="c-btns">
+        <button class="c-btn accent" onclick="emailContact('${esc(c.email)}')"><i class="fa-solid fa-envelope"></i> Email</button>
+        <button class="c-btn danger" onclick="deleteContact(${c.id})"><i class="fa-solid fa-trash"></i></button>
+      </div>
+    </div>`).join('');
+  document.getElementById('contactSuggestions').innerHTML=contacts.map(c=>`<option value="${esc(c.email)}">${esc(c.name)}</option>`).join('');
+}
+function emailContact(email){navigate('generate',document.querySelector('[data-page=generate]'));document.getElementById('recipient').value=email;showToast('Recipient set.','success');}
+function deleteContact(id){openModal('Delete Contact','<p style="font-size:14px;color:var(--text2)">Are you sure you want to delete this contact?</p>',[{label:'Cancel',cls:'m-cancel',fn:'closeModalDirect()'},{label:'Delete',cls:'m-ok',style:'background:var(--red)',fn:'confirmDeleteContact('+id+')'}]);}
+function confirmDeleteContact(id){contacts=contacts.filter(c=>c.id!==id);localStorage.setItem('mc_contacts',JSON.stringify(contacts));closeModalDirect();renderContacts();showToast('Contact deleted.','info');}
+function openAddContact(){
+  openModal('Add Contact',`
+    <div class="form-group"><label class="form-label">Full Name</label><input class="form-input" id="nCName" placeholder="e.g. Jane Doe"/></div>
+    <div class="form-group"><label class="form-label">Email Address</label><input class="form-input" id="nCEmail" type="email" placeholder="e.g. jane@example.com"/></div>
+  `,[{label:'Cancel',cls:'m-cancel',fn:'closeModalDirect()'},{label:'Add Contact',cls:'m-ok',fn:'confirmAddContact()'}]);
+}
+function confirmAddContact(){
+  const name=document.getElementById('nCName')?.value.trim();
+  const email=document.getElementById('nCEmail')?.value.trim();
+  if(!name||!email){showToast('Please fill in all fields.','error');return;}
+  contacts.push({id:contactIdCtr++,name,email,color:AV_COLORS[contactIdCtr%AV_COLORS.length]});
+  localStorage.setItem('mc_contacts',JSON.stringify(contacts));
+  closeModalDirect();renderContacts();showToast('Contact added!','success');
+}
+
+// ── TEMPLATES ──────────────────────────────────────────────────────────────────
+function renderBottomTemplates(){
+  document.getElementById('bottomTemplates').innerHTML=TEMPLATES.slice(0,6).map(t=>`
+    <div class="tpl-chip" onclick="useTemplate('${t.key}')">
+      <div class="tpl-chip-icon ${t.color}"><i class="${t.icon}"></i></div>
+      <span class="tpl-chip-name">${t.name}</span>
+    </div>`).join('');
+}
+function renderTemplatesPage(){
+  document.getElementById('templatesPageGrid').innerHTML=TEMPLATES.map(t=>`
+    <div class="tpl-card" onclick="useTemplate('${t.key}')">
+      <div class="tpl-card-icon ${t.color}"><i class="${t.icon}"></i></div>
+      <div class="tpl-card-name">${t.name}</div>
+      <div class="tpl-card-desc">${t.desc}</div>
+      <div class="tpl-card-foot"><span class="tpl-tag">${t.tone}</span><button class="tpl-use-btn">Use Template →</button></div>
+    </div>`).join('');
+}
+function useTemplate(key){
+  const t=TEMPLATES.find(x=>x.key===key);if(!t)return;
+  navigate('generate',document.querySelector('[data-page=generate]'));
+  document.getElementById('emailType').value=t.type;
+  document.getElementById('tone').value=t.tone;
+  if(t.recipient) document.getElementById('recipient').value=t.recipient;
+  document.getElementById('subject').value=t.subject;
+  document.getElementById('keyPoints').value=t.points;
+  document.getElementById('charCount').textContent=t.points.length;
+  showToast('Template "'+t.name+'" loaded!','success');
+}
+
+// ── DASHBOARD ──────────────────────────────────────────────────────────────────
+function renderDashboard(){
+  const total=emails_history.length;
+  const week=emails_history.filter(e=>Date.now()-e.id<7*864e5).length;
+  document.getElementById('statsGrid').innerHTML=`
+    <div class="stat-card"><div class="stat-icon ic-purple"><i class="fa-solid fa-envelope"></i></div><div class="stat-val">${total}</div><div class="stat-lbl">Emails Generated</div><div class="stat-change up"><i class="fa-solid fa-arrow-up"></i> ${week} this week</div></div>
+    <div class="stat-card"><div class="stat-icon ic-red"><i class="fa-solid fa-heart"></i></div><div class="stat-val">${favorites.length}</div><div class="stat-lbl">Saved Favorites</div></div>
+    <div class="stat-card"><div class="stat-icon ic-amber"><i class="fa-solid fa-bolt"></i></div><div class="stat-val">${settings_data.credits.toLocaleString()}</div><div class="stat-lbl">Credits Remaining</div></div>
+    <div class="stat-card"><div class="stat-icon ic-blue"><i class="fa-solid fa-address-book"></i></div><div class="stat-val">${contacts.length}</div><div class="stat-lbl">Contacts</div></div>`;
+
+  const recent5=emails_history.slice(0,5);
+  document.getElementById('activityFeed').innerHTML=recent5.length
+    ?recent5.map(e=>`<div class="act-item"><div class="act-dot" style="background:var(--accent2)"></div><div class="act-text">${esc(e.subject.substring(0,45))}</div><div class="act-time">${e.time}</div></div>`).join('')
+    :'<div style="color:var(--text3);font-size:13px;padding:12px 0">No activity yet.</div>';
+
+  const tmap={};emails_history.forEach(e=>tmap[e.type]=(tmap[e.type]||0)+1);
+  const tarr=Object.entries(tmap).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  const mx=tarr[0]?tarr[0][1]:1;
+  const bc=['var(--accent2)','var(--green)','var(--amber)','var(--blue)','var(--red)'];
+  document.getElementById('typesChart').innerHTML=tarr.length
+    ?tarr.map(([t,n],i)=>`<div class="bar-row"><div class="bar-lbl">${t}</div><div class="bar-track"><div class="bar-fill" style="width:${(n/mx)*100}%;background:${bc[i]}"></div></div><div class="bar-pct">${n}</div></div>`).join('')
+    :'<div style="color:var(--text3);font-size:13px;padding:12px 0">No data yet.</div>';
+
+  const rec4=emails_history.slice(0,4);
+  document.getElementById('dashRecentEmails').innerHTML=rec4.length
+    ?rec4.map(e=>`<div class="dash-item" onclick="loadHistItem(${e.id})"><div class="dash-item-icon ic-purple"><i class="fa-solid fa-envelope"></i></div><div class="dash-item-info"><div class="dash-item-subj">${esc(e.subject)}</div><div class="dash-item-meta">${e.type} &middot; ${e.time}</div></div></div>`).join('')
+    :'<div style="color:var(--text3);font-size:13px">No emails generated yet. <span style="color:var(--accent2);cursor:pointer" onclick="navigate(\'generate\',document.querySelector(\'[data-page=generate]\'))">Generate one →</span></div>';
+}
+
+// ── UPGRADE ────────────────────────────────────────────────────────────────────
+function renderUpgrade(){
+  document.getElementById('plansGrid').innerHTML=`
+    <div class="plan-card">
+      <div class="plan-name">Free</div><div class="plan-price">$0<span>/mo</span></div>
+      <div class="plan-features">
+        <div class="plan-feat"><i class="fa-solid fa-check"></i> 50 emails/month</div>
+        <div class="plan-feat"><i class="fa-solid fa-check"></i> 10 templates</div>
+        <div class="plan-feat"><i class="fa-solid fa-check"></i> Basic tone settings</div>
+        <div class="plan-feat"><i class="fa-solid fa-check"></i> 30-day history</div>
+      </div>
+      <button class="plan-btn outline" disabled>Current Plan</button>
+    </div>
+    <div class="plan-card featured">
+      <div class="plan-feat-badge">Most Popular</div>
+      <div class="plan-name">Pro</div><div class="plan-price">$12<span>/mo</span></div>
+      <div class="plan-features">
+        <div class="plan-feat"><i class="fa-solid fa-check"></i> Unlimited emails</div>
+        <div class="plan-feat"><i class="fa-solid fa-check"></i> All 12 templates</div>
+        <div class="plan-feat"><i class="fa-solid fa-check"></i> Advanced tone & style</div>
+        <div class="plan-feat"><i class="fa-solid fa-check"></i> Priority generation</div>
+        <div class="plan-feat"><i class="fa-solid fa-check"></i> Analytics dashboard</div>
+        <div class="plan-feat"><i class="fa-solid fa-check"></i> Unlimited history</div>
+      </div>
+      <button class="plan-btn accent-btn" onclick="showToast('Redirecting to checkout…','info')">Upgrade to Pro →</button>
+    </div>
+    <div class="plan-card">
+      <div class="plan-name">Business</div><div class="plan-price">$39<span>/mo</span></div>
+      <div class="plan-features">
+        <div class="plan-feat"><i class="fa-solid fa-check"></i> Everything in Pro</div>
+        <div class="plan-feat"><i class="fa-solid fa-check"></i> 5-seat workspace</div>
+        <div class="plan-feat"><i class="fa-solid fa-check"></i> Custom templates</div>
+        <div class="plan-feat"><i class="fa-solid fa-check"></i> API access</div>
+        <div class="plan-feat"><i class="fa-solid fa-check"></i> Dedicated support</div>
+        <div class="plan-feat"><i class="fa-solid fa-check"></i> White-label export</div>
+      </div>
+      <button class="plan-btn outline" onclick="showToast('Contact sales@mailcraft.ai','info')">Contact Sales</button>
+    </div>`;
+}
+
+// ── SETTINGS ───────────────────────────────────────────────────────────────────
+function switchSettingsTab(tab,el){
+  currentStab=tab;
+  document.querySelectorAll('.stnav-item').forEach(n=>n.classList.remove('active'));
+  if(el) el.classList.add('active');
+  renderSettings(tab);
+}
+function renderSettings(tab){
+  const c=document.getElementById('settingsContent'),sd=settings_data;
+  if(tab==='profile'){
+    c.innerHTML=`
+      <div class="st-section">
+        <div class="st-section-title">Profile Information</div>
+        <div class="st-row"><div><div class="st-lbl">Profile Picture</div></div>
+          <div style="display:flex;align-items:center;gap:14px">
+            <div class="av-lg">${sd.name.charAt(0)}</div>
+            <button class="change-av-btn" onclick="showToast('Avatar change coming soon.','info')">Change Avatar</button>
+          </div>
+        </div>
+        <div class="st-row"><div><div class="st-lbl">Full Name</div><div class="st-sub">Your display name</div></div><input class="st-input" id="settName" value="${esc(sd.name)}"/></div>
+        <div class="st-row"><div><div class="st-lbl">Email Address</div><div class="st-sub">Used as sender default</div></div><input class="st-input" id="settEmail" type="email" value="${esc(sd.email)}"/></div>
+        <div class="st-row"><div><div class="st-lbl">Default Tone</div></div>
+          <select class="st-input" id="settTone">${['formal','friendly','persuasive','concise','empathetic','assertive','humorous'].map(t=>`<option value="${t}"${sd.defaultTone===t?' selected':''}>${t.charAt(0).toUpperCase()+t.slice(1)}</option>`).join('')}</select>
+        </div>
+        <div class="st-row"><div><div class="st-lbl">Signature</div><div class="st-sub">Added to generated emails</div></div><textarea class="st-input" id="settSig" rows="2" style="min-width:200px;resize:none">${esc(sd.signature)}</textarea></div>
+      </div>
+      <div style="display:flex;justify-content:flex-end"><button class="save-btn" onclick="saveProfileSettings()">Save Changes</button></div>`;
+  } else if(tab==='appearance'){
+    c.innerHTML=`
+      <div class="st-section">
+        <div class="st-section-title">Theme</div>
+        <div class="st-row"><div><div class="st-lbl">Dark Mode</div><div class="st-sub">Toggle light/dark theme</div></div>
+          <label class="toggle"><input type="checkbox" ${sd.theme==='dark'?'checked':''} onchange="toggleThemeFromSettings(this)"><div class="toggle-track"></div><div class="toggle-thumb"></div></label>
+        </div>
+        <div class="st-row"><div><div class="st-lbl">Auto-save Generated Emails</div><div class="st-sub">Automatically add to history</div></div>
+          <label class="toggle"><input type="checkbox" ${sd.autoSave?'checked':''} onchange="sd_toggle('autoSave',this)"><div class="toggle-track"></div><div class="toggle-thumb"></div></label>
+        </div>
+      </div>`;
+  } else if(tab==='notifications'){
+    c.innerHTML=`
+      <div class="st-section">
+        <div class="st-section-title">Notification Preferences</div>
+        <div class="st-row"><div><div class="st-lbl">Email Notifications</div><div class="st-sub">Receive emails about activity</div></div>
+          <label class="toggle"><input type="checkbox" ${sd.emailNotif?'checked':''} onchange="sd_toggle('emailNotif',this)"><div class="toggle-track"></div><div class="toggle-thumb"></div></label>
+        </div>
+        <div class="st-row"><div><div class="st-lbl">Browser Notifications</div><div class="st-sub">Push notifications in browser</div></div>
+          <label class="toggle"><input type="checkbox" ${sd.browserNotif?'checked':''} onchange="sd_toggle('browserNotif',this)"><div class="toggle-track"></div><div class="toggle-thumb"></div></label>
+        </div>
+      </div>`;
+  } else if(tab==='account'){
+    c.innerHTML=`
+      <div class="st-section">
+        <div class="st-section-title">Account Security</div>
+        <div class="st-row"><div><div class="st-lbl">Change Password</div><div class="st-sub">Update your account password</div></div><button class="save-btn" onclick="showToast('Password reset email sent.','success')">Send Reset Email</button></div>
+        <div class="st-row"><div><div class="st-lbl">Two-Factor Authentication</div><div class="st-sub">Extra security layer</div></div><button class="save-btn" onclick="showToast('2FA setup coming soon.','info')">Enable 2FA</button></div>
+      </div>
+      <div class="st-section">
+        <div class="st-section-title">Danger Zone</div>
+        <div class="st-row"><div><div class="st-lbl">Delete Account</div><div class="st-sub">Permanently delete your account and all data</div></div><button class="danger-zone-btn" onclick="showToast('Contact support to delete your account.','info')">Delete Account</button></div>
+      </div>`;
+  } else if(tab==='api'){
+    c.innerHTML=`
+      <div class="st-section">
+        <div class="st-section-title">API &amp; Usage</div>
+        <div class="st-row"><div><div class="st-lbl">Credits Remaining</div><div class="st-sub">1 credit = 1 email generated</div></div><div style="font-family:var(--font-d);font-size:20px;font-weight:800;color:var(--amber)">${sd.credits.toLocaleString()}</div></div>
+        <div class="st-row"><div><div class="st-lbl">Total Emails Generated</div></div><div style="font-size:16px;font-weight:600">${emails_history.length}</div></div>
+        <div class="st-row"><div><div class="st-lbl">Favorites Saved</div></div><div style="font-size:16px;font-weight:600">${favorites.length}</div></div>
+        <div class="st-row"><div><div class="st-lbl">AI Model</div><div class="st-sub">Used for email generation</div></div><div style="font-size:13px;color:var(--accent2);font-family:var(--font-d)">Claude Sonnet 4</div></div>
+      </div>
+      <button class="save-btn" onclick="navigate('upgrade',document.querySelector('[data-page=upgrade]'))"><i class="fa-solid fa-bolt"></i> Buy More Credits</button>`;
+  }
+}
+function saveProfileSettings(){
+  settings_data.name=document.getElementById('settName').value.trim()||settings_data.name;
+  settings_data.email=document.getElementById('settEmail').value.trim()||settings_data.email;
+  settings_data.defaultTone=document.getElementById('settTone').value;
+  settings_data.signature=document.getElementById('settSig').value;
+  saveSettings();
+  document.getElementById('sidebarName').textContent=settings_data.name;
+  document.getElementById('sidebarEmail').textContent=settings_data.email;
+  document.getElementById('sidebarAvatar').textContent=settings_data.name.charAt(0);
+  showToast('Profile saved!','success');
+}
+function sd_toggle(key,el){settings_data[key]=el.checked;saveSettings();}
+function toggleThemeFromSettings(el){settings_data.theme=el.checked?'dark':'light';applyTheme();saveSettings();}
+function saveSettings(){localStorage.setItem('mc_settings',JSON.stringify(settings_data));}
+function applyTheme(){document.body.classList.toggle('light',settings_data.theme==='light');document.getElementById('themeIcon').className=settings_data.theme==='dark'?'fa-regular fa-moon':'fa-regular fa-sun';}
+function toggleTheme(){settings_data.theme=settings_data.theme==='dark'?'light':'dark';applyTheme();saveSettings();if(currentStab==='appearance')renderSettings('appearance');}
+
+// ── NOTIFICATIONS ──────────────────────────────────────────────────────────────
+function renderNotifs(){
+  const unread=notifs.filter(n=>!n.read).length;
+  document.getElementById('notifDot').style.display=unread?'block':'none';
+  document.getElementById('notifList').innerHTML=notifs.slice(0,5).map(n=>`
+    <div class="n-item" onclick="markNotifRead(${n.id})">
+      <div class="n-dot ${n.read?'read':''}"></div>
+      <div><div class="n-text">${esc(n.text)}</div><div class="n-time">${n.time}</div></div>
+    </div>`).join('');
+}
+function markNotifRead(id){const n=notifs.find(x=>x.id===id);if(n)n.read=true;localStorage.setItem('mc_notifs',JSON.stringify(notifs));renderNotifs();}
+function markAllRead(e){e.stopPropagation();notifs.forEach(n=>n.read=true);localStorage.setItem('mc_notifs',JSON.stringify(notifs));renderNotifs();}
+function addNotif(text){notifs.unshift({id:Date.now(),text,time:'Just now',read:false});if(notifs.length>20)notifs.pop();localStorage.setItem('mc_notifs',JSON.stringify(notifs));renderNotifs();}
+function toggleNotif(e){e.stopPropagation();notifOpen=!notifOpen;document.getElementById('notifDrop').classList.toggle('open',notifOpen);}
+function closeNotifDrop(){notifOpen=false;document.getElementById('notifDrop').classList.remove('open');}
+document.addEventListener('click',closeNotifDrop);
+
+// ── MODAL ──────────────────────────────────────────────────────────────────────
+function openModal(title,bodyHTML,buttons){
+  document.getElementById('modalTitle').textContent=title;
+  document.getElementById('modalBody').innerHTML=bodyHTML;
+  document.getElementById('modalFoot').innerHTML=buttons.map(b=>`<button class="${b.cls}" style="${b.style||''}" onclick="${b.fn}">${b.label}</button>`).join('');
+  document.getElementById('modalOverlay').classList.add('open');
+}
+function closeModal(e){if(e.target===document.getElementById('modalOverlay'))closeModalDirect();}
+function closeModalDirect(){document.getElementById('modalOverlay').classList.remove('open');}
+
+// ── TOAST ──────────────────────────────────────────────────────────────────────
+function showToast(msg,type='success'){
+  clearTimeout(toastTimer);
+  const t=document.getElementById('toast');
+  const icons={success:'fa-circle-check',error:'fa-circle-exclamation',info:'fa-circle-info'};
+  document.getElementById('toastIcon').className='fa-solid '+icons[type];
+  document.getElementById('toastMsg').textContent=msg;
+  t.className='toast '+type+' show';
+  toastTimer=setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+// ── UTILS ──────────────────────────────────────────────────────────────────────
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function updateBadges(){document.getElementById('historyBadge').textContent=emails_history.length;document.getElementById('favBadge').textContent=favorites.length;}
+
+// ── AUTH SYSTEM ────────────────────────────────────────────────────────────────
+let mc_users      = JSON.parse(localStorage.getItem('mc_users')      || '[]');
+let mc_session    = JSON.parse(localStorage.getItem('mc_session')    || 'null');
+let mc_remembered = JSON.parse(localStorage.getItem('mc_remembered') || 'null');
+
+// ── helpers ───────────────────────────────────────────────────────────────────
+function showAuthView(id){
+  document.querySelectorAll('.auth-view').forEach(v=>v.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.auth-field-error').forEach(e=>e.classList.remove('show'));
+  document.querySelectorAll('.auth-input').forEach(i=>i.classList.remove('error'));
+}
+
+function togglePw(inputId, btn){
+  const inp=document.getElementById(inputId);
+  const show=inp.type==='password';
+  inp.type=show?'text':'password';
+  btn.querySelector('i').className=show?'fa-regular fa-eye-slash':'fa-regular fa-eye';
+}
+
+function checkStrength(pw){
+  const fill=document.getElementById('strengthFill');
+  const lbl =document.getElementById('strengthLabel');
+  if(!pw){fill.style.width='0';lbl.textContent='Enter a password';lbl.style.color='var(--text3)';return;}
+  let score=0;
+  if(pw.length>=8)          score++;
+  if(pw.length>=12)         score++;
+  if(/[A-Z]/.test(pw))     score++;
+  if(/[0-9]/.test(pw))     score++;
+  if(/[^A-Za-z0-9]/.test(pw)) score++;
+  const levels=[
+    {w:'20%', color:'var(--red)',   label:'Very weak'},
+    {w:'40%', color:'var(--red)',   label:'Weak'},
+    {w:'60%', color:'var(--amber)', label:'Fair'},
+    {w:'80%', color:'var(--green)', label:'Strong'},
+    {w:'100%',color:'var(--green)', label:'Very strong'},
+  ];
+  const lvl=levels[Math.min(score,4)];
+  fill.style.width=lvl.w; fill.style.background=lvl.color;
+  lbl.textContent=lvl.label; lbl.style.color=lvl.color;
+}
+
+function setFieldErr(errId, inputId, msg){
+  const err=document.getElementById(errId);
+  if(!err) return;
+  err.querySelector('span').textContent=msg;
+  err.classList.add('show');
+  const inp=document.getElementById(inputId);
+  if(inp) inp.classList.add('error');
+}
+function clearFieldErr(errId, inputId){
+  const err=document.getElementById(errId);
+  if(err) err.classList.remove('show');
+  const inp=document.getElementById(inputId);
+  if(inp) inp.classList.remove('error');
+}
+
+// ── login ─────────────────────────────────────────────────────────────────────
+function doLogin(){
+  const emailEl=document.getElementById('loginEmail');
+  const passEl =document.getElementById('loginPass');
+  if(!emailEl||!passEl) return;
+  const email  =emailEl.value.trim();
+  const pass   =passEl.value;
+  const remember=document.getElementById('rememberMe')?.checked ?? true;
+
+  clearFieldErr('loginEmailErr','loginEmail');
+  clearFieldErr('loginPassErr','loginPass');
+
+  let valid=true;
+  if(!email||!/\S+@\S+\.\S+/.test(email)){setFieldErr('loginEmailErr','loginEmail','Please enter a valid email address.');valid=false;}
+  if(!pass){setFieldErr('loginPassErr','loginPass','Please enter your password.');valid=false;}
+  if(!valid) return;
+
+  const user=mc_users.find(u=>u.email.toLowerCase()===email.toLowerCase());
+  if(!user){setFieldErr('loginEmailErr','loginEmail','No account found with this email.');return;}
+  if(user.password!==pass){setFieldErr('loginPassErr','loginPass','Incorrect password. Try again.');return;}
+
+  mc_session=user;
+  localStorage.setItem('mc_session',JSON.stringify(user));
+  if(remember) localStorage.setItem('mc_remembered',JSON.stringify(user));
+  else         localStorage.removeItem('mc_remembered');
+  enterApp(user);
+}
+
+// ── signup ────────────────────────────────────────────────────────────────────
+function doSignup(){
+  const name  =(document.getElementById('signupName')?.value||'').trim();
+  const email =(document.getElementById('signupEmail')?.value||'').trim();
+  const pass  = document.getElementById('signupPass')?.value||'';
+  const pass2 = document.getElementById('signupPass2')?.value||'';
+
+  // clear all errors first
+  [['signupNameErr','signupName'],['signupEmailErr','signupEmail'],
+   ['signupPassErr','signupPass'],['signupPass2Err','signupPass2']
+  ].forEach(([e,i])=>clearFieldErr(e,i));
+
+  let valid=true;
+  if(!name||name.length<2)       {setFieldErr('signupNameErr','signupName','Please enter your full name.');valid=false;}
+  if(!email||!/\S+@\S+\.\S+/.test(email)){setFieldErr('signupEmailErr','signupEmail','Please enter a valid email address.');valid=false;}
+  else if(mc_users.find(u=>u.email.toLowerCase()===email.toLowerCase())){setFieldErr('signupEmailErr','signupEmail','An account with this email already exists.');valid=false;}
+  if(!pass||pass.length<8)       {setFieldErr('signupPassErr','signupPass','Password must be at least 8 characters.');valid=false;}
+  if(pass&&pass!==pass2)         {setFieldErr('signupPass2Err','signupPass2','Passwords do not match.');valid=false;}
+  if(!valid) return;
+
+  const user={name,email,password:pass,credits:1250,createdAt:new Date().toISOString()};
+  mc_users.push(user);
+  localStorage.setItem('mc_users',JSON.stringify(mc_users));
+  mc_session=user;
+  localStorage.setItem('mc_session',JSON.stringify(user));
+  localStorage.setItem('mc_remembered',JSON.stringify(user));
+  enterApp(user);
+}
+
+// ── forgot password ───────────────────────────────────────────────────────────
+function doForgot(){
+  const email=(document.getElementById('forgotEmail')?.value||'').trim();
+  clearFieldErr('forgotEmailErr','forgotEmail');
+  if(!email||!/\S+@\S+\.\S+/.test(email)){setFieldErr('forgotEmailErr','forgotEmail','Please enter a valid email address.');return;}
+  const el=document.getElementById('forgotEmailDisplay');
+  if(el) el.textContent=email;
+  showAuthView('authForgotDone');
+}
+
+// ── social login (demo) ───────────────────────────────────────────────────────
+function socialLogin(provider){
+  const mockName =provider==='Google'?'Google User':'GitHub User';
+  const mockEmail=provider==='Google'?'demo.google@mailcraft.ai':'demo.github@mailcraft.ai';
+  let user=mc_users.find(u=>u.email===mockEmail);
+  if(!user){
+    user={name:mockName,email:mockEmail,password:'',credits:1250,provider,createdAt:new Date().toISOString()};
+    mc_users.push(user);
+    localStorage.setItem('mc_users',JSON.stringify(mc_users));
+  }
+  mc_session=user;
+  localStorage.setItem('mc_session',JSON.stringify(user));
+  localStorage.setItem('mc_remembered',JSON.stringify(user));
+  enterApp(user);
+}
+
+// ── enter app ─────────────────────────────────────────────────────────────────
+function enterApp(user){
+  // Preserve existing credits if user already has them stored in settings
+  const storedSettings=JSON.parse(localStorage.getItem('mc_settings')||'null');
+  const credits = (storedSettings && storedSettings.email===user.email && storedSettings.credits!=null)
+    ? storedSettings.credits
+    : (user.credits != null ? user.credits : 1250);
+
+  settings_data.name    = user.name;
+  settings_data.email   = user.email;
+  settings_data.credits = credits;
+  saveSettings();
+
+  // Sync UI
+  document.getElementById('sidebarName').textContent    = user.name;
+  document.getElementById('sidebarEmail').textContent   = user.email;
+  document.getElementById('sidebarAvatar').textContent  = user.name.charAt(0).toUpperCase();
+  document.getElementById('creditsCount').textContent   = credits.toLocaleString();
+  document.getElementById('pageTitle').textContent      = 'Welcome back, '+user.name.split(' ')[0]+'! 👋';
+  document.getElementById('pageSubtitle').textContent   = 'Create professional emails in seconds with AI';
+
+  // Make sure app content is ready
+  updateBadges();
+  renderNotifs();
+  renderBottomTemplates();
+  document.getElementById('contactSuggestions').innerHTML=contacts.map(c=>`<option value="${esc(c.email)}">${esc(c.name)}</option>`).join('');
+
+  // Reveal app shell
+  const shell=document.getElementById('appShell');
+  if(shell){ requestAnimationFrame(()=>{ shell.style.opacity='1'; }); }
+
+  // Fade out overlay
+  const overlay=document.getElementById('authOverlay');
+  overlay.style.transition='opacity .4s ease';
+  overlay.style.opacity='0';
+  overlay.style.pointerEvents='none';
+  setTimeout(()=>{ overlay.style.display='none'; }, 420);
+}
+
+// ── logout ────────────────────────────────────────────────────────────────────
+function doLogout(){
+  mc_session=null;
+  localStorage.removeItem('mc_session');
+  localStorage.removeItem('mc_remembered');
+
+  // Clear login form
+  const lEmail=document.getElementById('loginEmail');
+  const lPass =document.getElementById('loginPass');
+  if(lEmail) lEmail.value='';
+  if(lPass)  lPass.value='';
+
+  // Hide app shell
+  const shell2=document.getElementById('appShell');
+  if(shell2){ shell2.style.opacity='0'; }
+
+  // Show overlay with fade-in
+  const overlay=document.getElementById('authOverlay');
+  overlay.style.display='flex';
+  overlay.style.opacity='0';
+  overlay.style.pointerEvents='none';
+  // Double rAF ensures the browser paints display:flex before starting transition
+  requestAnimationFrame(()=>{
+    requestAnimationFrame(()=>{
+      overlay.style.transition='opacity .4s ease';
+      overlay.style.opacity='1';
+      overlay.style.pointerEvents='all';
+    });
+  });
+  showAuthView('authLogin');
+  renderSavedAccounts();
+}
+
+// ── saved accounts strip ──────────────────────────────────────────────────────
+function renderSavedAccounts(){
+  const el=document.getElementById('savedAccountsList');
+  if(!el) return;
+  // Show up to 3 most-recent accounts (last in array = most recent)
+  const saved=[...mc_users].reverse().slice(0,3);
+  if(!saved.length){el.innerHTML='';return;}
+  el.innerHTML=`
+    <div style="font-size:11px;font-weight:600;color:var(--text3);letter-spacing:.5px;text-transform:uppercase;font-family:var(--font-d);margin-bottom:8px">Recent Accounts</div>
+    <div class="saved-accounts">
+      ${saved.map(u=>`
+        <div class="saved-account-item" onclick="quickLogin(${JSON.stringify(u.email)})">
+          <div class="sa-av">${u.name.charAt(0).toUpperCase()}</div>
+          <div class="sa-info"><div class="sa-name">${esc(u.name)}</div><div class="sa-email">${esc(u.email)}</div></div>
+          <i class="fa-solid fa-chevron-right sa-check"></i>
+        </div>`).join('')}
+    </div>
+    <div style="font-size:11px;color:var(--text3);text-align:center;margin-bottom:12px;cursor:pointer;margin-top:4px" onclick="clearSavedAccounts()">Use a different account</div>`;
+}
+
+function quickLogin(email){
+  const el=document.getElementById('loginEmail');
+  if(el){ el.value=email; }
+  const passEl=document.getElementById('loginPass');
+  if(passEl) passEl.focus();
+}
+
+function clearSavedAccounts(){
+  const el=document.getElementById('savedAccountsList');
+  if(el) el.innerHTML='';
+}
+
+// ── INIT ──────────────────────────────────────────────────────────────────────
+(function initApp(){
+  // Apply theme first (before any render)
+  applyTheme();
+
+  // Check for active session
+  const session = mc_session || mc_remembered;
+  const matchedUser = session ? mc_users.find(u=>u.email===session.email) : null;
+
+  if(matchedUser){
+    // Reveal app shell instantly and hide overlay (no flash)
+    const shell=document.getElementById('appShell');
+    if(shell){ shell.style.opacity='1'; }
+    const overlay=document.getElementById('authOverlay');
+    overlay.style.display='none';
+    enterApp(matchedUser);
+  } else {
+    // Show auth screen; make sure overlay is visible
+    const overlay=document.getElementById('authOverlay');
+    overlay.style.display='flex';
+    overlay.style.opacity='1';
+    overlay.style.pointerEvents='all';
+    renderSavedAccounts();
+    // Still init badges etc. so they're ready when user logs in
+    updateBadges();
+    renderNotifs();
+  }
+})();
+
+</script>
+</body>
+</html>
